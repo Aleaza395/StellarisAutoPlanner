@@ -195,6 +195,14 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = sap.21
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { is_ai = no is_wilderness_empire = no country_uses_bio_ships = no NOT = { has_country_flag = sap_no_auto_design } }
+	immediate = { sap_auto_refresh_designs = yes }
+}
+
 carrier_event = {
 	id = sap.23
 	hide_window = yes
@@ -205,6 +213,7 @@ carrier_event = {
 			if = {
 				limit = {
 					uses_district_set = standard is_special_colony_type = no
+					NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
 					owner = { is_wilderness_empire = no is_nomadic = no }
 					is_capital = no
 					NOT = { has_planet_flag = sap_plan_active }

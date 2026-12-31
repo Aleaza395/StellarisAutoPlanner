@@ -15,7 +15,15 @@ RESERVE = 500
 VACANCIES = 500
 FOOD = "owner = { is_machine_empire = no }"
 GOODS = "owner = { country_uses_consumer_goods = yes }"
-STANDARD = "uses_district_set = standard is_special_colony_type = no owner = { is_wilderness_empire = no is_nomadic = no }"
+# A plan is only valid on ordinary, non-special colonies.  The explicit
+# modifier checks keep an already-running plan from trying to build during the
+# short window before the monthly reset notices a colony-type change.
+STANDARD = (
+    "uses_district_set = standard "
+    "is_special_colony_type = no "
+    "NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony } "
+    "owner = { is_wilderness_empire = no is_nomadic = no }"
+)
 PROTECT = "owner = { NOT = { has_country_flag = sap_no_safety } }"
 DEPOSITS = {
     "building_mote_harvesters": "has_volatile_motes_deposit = yes",
@@ -30,9 +38,50 @@ AMENITIES = {
 }
 VAULT = {
     "building_alpha_hub": "is_machine_empire = yes NOT = { has_valid_civic = civic_machine_servitor }",
-    "building_citadel_of_faith": "is_regular_empire = yes is_spiritualist = yes",
-    "building_corporate_vault": "is_megacorp = yes is_spiritualist = no",
+    "building_citadel_of_faith": "OR = { is_spiritualist = yes AND = { is_gestalt = no has_make_spiritualist_perk = yes } }",
+    "building_corporate_vault": "is_megacorp = yes is_spiritualist = no has_make_spiritualist_perk = no",
     "building_autocurating_vault": "is_machine_empire = no is_spiritualist = no is_megacorp = no OR = { is_hive_empire = yes has_make_spiritualist_perk = no }",
+    "building_trophy_vault": "has_valid_civic = civic_machine_servitor",
+}
+MODIFIER_BLOCKS = {
+    # Vanilla building potentials reject these colony modifiers.  Keep the
+    # gates local to each building because the blocked modifier set differs by
+    # building in Stellaris 4.6.2.
+    "building_autochthon_monument": ("slave_colony", "penal_colony"),
+    "building_biolab_1": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_bureaucratic_1": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_corporate_monument": ("slave_colony",),
+    "building_energy_grid": ("resort_colony",),
+    "building_engineering_facility_1": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_factory_1": ("resort_colony", "slave_colony"),
+    "building_factory_efficiency_1": ("resort_colony", "slave_colony"),
+    "building_factory_upkeep_1": ("resort_colony", "slave_colony"),
+    "building_food_processing_facility": ("resort_colony",),
+    "building_foundry_1": ("resort_colony", "slave_colony"),
+    "building_foundry_efficiency_1": ("resort_colony", "slave_colony"),
+    "building_foundry_upkeep_1": ("resort_colony",),
+    "building_galactic_memorial_1": ("slave_colony",),
+    "building_mineral_purification_plant": ("resort_colony",),
+    "building_ministry_production": ("resort_colony", "slave_colony"),
+    "building_physics_lab_1": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_research_efficiency_1": ("resort_colony",),
+    "building_research_lab_1": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_research_upkeep_1": ("resort_colony",),
+    "building_sensorium_1": ("slave_colony",),
+    "building_simulation_1": ("slave_colony",),
+    "building_stronghold": ("resort_colony",),
+    "building_temple": ("slave_colony",),
+    "building_trophy_vault": ("slave_colony",),
+    "building_citadel_of_faith": ("slave_colony", "penal_colony"),
+    "building_corporate_vault": ("slave_colony", "penal_colony"),
+    "building_autocurating_vault": ("slave_colony", "penal_colony"),
+    "building_institute": ("resort_colony", "slave_colony", "penal_colony"),
+    "building_production_center": ("resort_colony", "slave_colony"),
+    "building_military_academy": ("resort_colony", "penal_colony"),
+    "building_luxury_residence": ("slave_colony", "penal_colony"),
+    "building_paradise_dome": ("slave_colony", "penal_colony"),
+    "building_communal_housing": ("slave_colony", "penal_colony"),
+    "building_communal_housing_large": ("slave_colony", "penal_colony"),
 }
 CITY = [
     ("owner = { is_hive_empire = yes }", "district_hive"),
@@ -115,7 +164,7 @@ def at_least(item, target):
 
 def building_gate(item):
     gates = [DEPOSITS.get(item)]
-    if item.startswith(("building_farming_", "building_food_", "building_gas_extractors")):
+    if item.startswith(("building_farming_", "building_food_")):
         gates.append(FOOD)
     if item.startswith("building_factory"):
         gates.append(GOODS)
@@ -123,6 +172,10 @@ def building_gate(item):
         gates.extend(["free_amenities < 0", block("owner", AMENITIES[item][0])])
     if item in VAULT:
         gates.append(block("owner", VAULT[item]))
+    if item in MODIFIER_BLOCKS:
+        gates.append("NOR = { " + " ".join(f"has_modifier = {m}" for m in MODIFIER_BLOCKS[item]) + " }")
+    if item == "building_organic_sanctuary":
+        gates.append("owner = { is_hospitality_servitor_empire = no }")
     if item == "building_military_academy":
         gates.append("owner = { NOT = { has_valid_civic = civic_reanimated_armies } }")
     if item == "building_luxury_residence":
@@ -281,8 +334,10 @@ def jobs(st):
         if k == "unity_basic":
             choices_by_owner = [
                 ("is_hive_empire = yes", UNITY_BASIC["hive"][0]),
+                ("has_valid_civic = civic_machine_servitor", "building_organic_sanctuary"),
                 ("is_machine_empire = yes", UNITY_BASIC["machine"][0]),
                 ("is_spiritualist = yes", UNITY_BASIC["spiritualist"][0]),
+                ("has_make_spiritualist_perk = yes", "building_temple"),
                 ("is_megacorp = yes", "building_corporate_monument"),
                 (None, UNITY_BASIC["regular"][0]),
             ]
@@ -294,6 +349,7 @@ def jobs(st):
                 ("has_valid_civic = civic_entropy_drinkers_hive_mind", m["entropy_drinkers_hive"]),
                 ("has_valid_civic = civic_entropy_drinkers_machine", m["entropy_drinkers_machine"]),
                 ("is_memorialist_empire = yes", m["memorialist"]),
+                ("has_valid_civic = civic_machine_servitor", m["servitor"]),
                 ("is_machine_empire = yes", m["machine"]),
                 ("is_hive_empire = yes", m["hive"]),
                 ("is_megacorp = yes", m["megacorp"]),
@@ -559,9 +615,12 @@ def emit_steps():
 
 
 def emit_on_actions():
-    hooks = {"on_monthly_pulse_country":20, "on_tech_increased":22,
+    hooks = {"on_monthly_pulse_country":(20, 21), "on_tech_increased":22,
              "on_colonized":23, "on_colony_transfer":24, "on_colony_destroyed":24}
-    return "\n".join(emit(k, block("events", f"sap.{v}")) for k,v in hooks.items())
+    return "\n".join(
+        emit(k, block("events", " ".join(f"sap.{n}" for n in (v if isinstance(v, tuple) else (v,)))))
+        for k, v in hooks.items()
+    )
 
 
 def driver_events():
@@ -575,6 +634,10 @@ def driver_events():
                    block("every_owned_colony", block("limit", active), "sap_planet_tick = yes"),
                    "remove_country_flag = sap_rare_committed",
                    guard(neg(any_active), "remove_country_flag = sap_has_plan"))),
+        emit("country_event", "id = sap.21", *hidden,
+             block("trigger", "is_ai = no is_wilderness_empire = no country_uses_bio_ships = no",
+                   neg("has_country_flag = sap_no_auto_design")),
+             block("immediate", "sap_auto_refresh_designs = yes")),
         emit("carrier_event", "id = sap.23", *hidden,
              block("trigger", "exists = owner owner = { is_ai = no has_country_flag = sap_auto_colonies }"),
              block("immediate", block("colony", guard(join(STANDARD, "is_capital = no", neg(active)),

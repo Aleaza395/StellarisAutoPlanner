@@ -89,7 +89,7 @@ def build_loc_zh(roles: dict, names: dict | None = None) -> list[tuple[str, str]
         ("decision_sap_auto_design", "智能配装：自动跟随科技更新（开/关）"),
         ("decision_sap_auto_design_desc",
          "默认开启：每当解锁新科技，自动把 8 类舰船设计刷新到当前科技的最高可用档位，并在缺设计时补建。"
-         "再点一次可关闭。已建成的旧设计会先移除，同角色不会重复。"),
+         "重新开启时会立即补建当前可用设计，再点一次可关闭。已建成的旧设计会先移除，同角色不会重复。"),
         ("decision_sap_pause", "智能规划：暂停/继续当前方案"),
         ("decision_sap_pause_desc", "暂停或恢复本殖民地的智能规划；暂停期间不推进、不扣资源，也暂停指派行政官。"),
         ("decision_sap_cancel", "智能规划：取消当前方案"),
@@ -220,7 +220,7 @@ def build_loc_en(roles: dict, names: dict | None = None) -> list[tuple[str, str]
         ("decision_sap_auto_design", "Smart Loadout: Auto-Follow Technology (on/off)"),
         ("decision_sap_auto_design_desc",
          "On by default: whenever a new technology is unlocked, all 8 SAP ship roles are refreshed to the highest available tier and missing roles are created. "
-         "Click again to turn it off. Older designs of the same role are removed first, so roles never stack up."),
+         "Re-enabling it also fills currently available designs immediately. Click again to turn it off. Older designs of the same role are removed first, so roles never stack up."),
         ("decision_sap_pause", "Smart Planner: Pause / Resume"),
         ("decision_sap_pause_desc", "Pauses or resumes the planner on this colony. Nothing is advanced or deducted and no governor is assigned while paused."),
         ("decision_sap_cancel", "Smart Planner: Cancel Current Plan"),
@@ -574,7 +574,7 @@ def main():
 
     # descriptors
     descriptor_lines = [
-        'version="2.1.0"',
+        'version="2.1.1"',
         "tags={",
         '\t"Gameplay"',
         '\t"Economy"',

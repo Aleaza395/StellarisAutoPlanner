@@ -394,6 +394,7 @@ UNITY_MONUMENT = {
     "entropy_drinkers_hive": "building_lifecrypt_hive_mind_1",
     "entropy_drinkers_machine": "building_lifecrypt_machine_1",
     "memorialist": "building_galactic_memorial_1",
+    "servitor": "building_trophy_vault",
     "hive": "building_sensorium_1",
     "machine": "building_simulation_1",
     "megacorp": "building_corporate_monument",
@@ -402,6 +403,7 @@ UNITY_MONUMENT = {
 UNITY_VAULT = {
     "spiritualist": "building_citadel_of_faith",
     "machine": "building_alpha_hub",
+    "servitor": "building_trophy_vault",
     "megacorp": "building_corporate_vault",
     "regular": "building_autocurating_vault",
 }
@@ -414,6 +416,7 @@ def all_used_buildings(plans=PLAN_STEPS):
             if st[0] == "bld":
                 used.add(st[1])
     used.update(v[0] for v in UNITY_BASIC.values())
+    used.add("building_organic_sanctuary")
     used.update(UNITY_MONUMENT.values())
     return sorted(used)
 

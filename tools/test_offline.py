@@ -69,6 +69,7 @@ class Colony:
     def one(self, k, op, v):
         if k == "NOT": return not self.test(v)
         if k == "OR": return any(self.one(*t) for t in v)
+        if k == "NOR": return not any(self.one(*t) for t in v)
         if k in ("owner", "AND", "any_owned_colony"): return self.test(v)
         if k.startswith("sap_"): return self.test(SCRIPTS[k])
         if k in ("has_country_flag","has_planet_flag"): return v in self.flags
@@ -257,6 +258,36 @@ class Regression(unittest.TestCase):
         gov = str(SCRIPTS["sap_try_assign_governor"])
         self.assertEqual(gov.count("is_idle"),gov.count("official"))
         self.assertIn("sap_no_governors",gov)
+
+    def test_machine_empire_can_use_gas_extractor(self):
+        c = Colony()
+        c.facts.update({"is_machine_empire": "yes", "has_exotic_gases_deposit": "yes"})
+        j = next(pg.jobs(("optional", "building_gas_extractors")))
+        self.assertTrue(c.test(SCRIPTS[f"sap_need_{j.code}"]))
+
+    def test_make_spiritualist_uses_temple_for_basic_unity(self):
+        choices = list(pg.jobs(("unity_basic", 1)))
+        self.assertIn("building_temple", [j.item for j in choices])
+        temple = next(j for j in choices if "has_make_spiritualist_perk = yes" in j.gate)
+        self.assertEqual(temple.item, "building_temple")
+        regular = next(j for j in choices if j.item == "building_bureaucratic_1")
+        self.assertIn("NOT = { has_make_spiritualist_perk = yes }", regular.gate)
+
+    def test_special_colony_guards_cover_planned_buildings(self):
+        expected = {
+            "building_biolab_1", "building_bureaucratic_1", "building_energy_grid",
+            "building_factory_1", "building_foundry_1", "building_physics_lab_1",
+            "building_research_lab_1", "building_temple", "building_trophy_vault",
+        }
+        self.assertTrue(expected.issubset(pg.MODIFIER_BLOCKS))
+        self.assertIn("is_special_colony_type = no", pg.STANDARD)
+        self.assertIn("has_modifier = resort_colony", pg.STANDARD)
+
+    def test_fleet_sync_and_cleanup_wiring(self):
+        actions = read("common/on_actions/sap_on_actions.txt")
+        self.assertIn("events = { sap.20 sap.21 }", actions)
+        fleet = read("common/scripted_effects/sap_fleet_effects.txt")
+        self.assertGreaterEqual(fleet.count("while = {"), len(ROLE_ORDER))
 
     def test_zone_conflict(self):
         c = self.c

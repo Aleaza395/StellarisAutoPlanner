@@ -4,10 +4,13 @@
 
 # Remove any previous SAP design for role: corvette_missile
 sap_remove_design_corvette_missile = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_corvette_missile }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_corvette_missile } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_corvette_missile }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -81,10 +84,13 @@ sap_build_design_corvette_missile = {
 
 # Remove any previous SAP design for role: frigate_stealth
 sap_remove_design_frigate_stealth = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_frigate_stealth }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_frigate_stealth } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_frigate_stealth }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -142,10 +148,13 @@ sap_build_design_frigate_stealth = {
 
 # Remove any previous SAP design for role: cruiser_carrier
 sap_remove_design_cruiser_carrier = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_cruiser_carrier }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_cruiser_carrier }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -219,10 +228,13 @@ sap_build_design_cruiser_carrier = {
 
 # Remove any previous SAP design for role: cruiser_torpedo
 sap_remove_design_cruiser_torpedo = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_cruiser_torpedo }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_cruiser_torpedo } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_cruiser_torpedo }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -280,10 +292,13 @@ sap_build_design_cruiser_torpedo = {
 
 # Remove any previous SAP design for role: battleship_arc
 sap_remove_design_battleship_arc = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_battleship_arc }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_battleship_arc } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_battleship_arc }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -341,10 +356,13 @@ sap_build_design_battleship_arc = {
 
 # Remove any previous SAP design for role: battleship_ke
 sap_remove_design_battleship_ke = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_battleship_ke }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_battleship_ke } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_battleship_ke }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -402,10 +420,13 @@ sap_build_design_battleship_ke = {
 
 # Remove any previous SAP design for role: titan_shield
 sap_remove_design_titan_shield = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_titan_shield }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_titan_shield } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_titan_shield }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -463,10 +484,13 @@ sap_build_design_titan_shield = {
 
 # Remove any previous SAP design for role: titan_crystal
 sap_remove_design_titan_crystal = {
-	every_owned_design = {
-		limit = { has_design_flag = sap_design_titan_crystal }
-		save_event_target_as = sap_design_remove_target
-		prev = { remove_ship_design = event_target:sap_design_remove_target }
+	while = {
+		limit = { any_owned_design = { has_design_flag = sap_design_titan_crystal } }
+		every_owned_design = {
+			limit = { has_design_flag = sap_design_titan_crystal }
+			save_event_target_as = sap_design_remove_target
+		}
+		remove_ship_design = event_target:sap_design_remove_target
 	}
 }
 
@@ -722,6 +746,7 @@ sap_toggle_auto_design = {
 	if = {
 		limit = { has_country_flag = sap_no_auto_design }
 		remove_country_flag = sap_no_auto_design
+		sap_auto_refresh_designs = yes
 	}
 	else = {
 		set_country_flag = sap_no_auto_design

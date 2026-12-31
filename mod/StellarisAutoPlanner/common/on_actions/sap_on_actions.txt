@@ -1,5 +1,5 @@
 on_monthly_pulse_country = {
-	events = { sap.20 }
+	events = { sap.20 sap.21 }
 }
 
 on_tech_increased = {

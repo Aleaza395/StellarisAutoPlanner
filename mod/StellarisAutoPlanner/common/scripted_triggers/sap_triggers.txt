@@ -394,7 +394,7 @@ sap_design_titan_shield_t3_ok = {
 	is_gestalt = no
 	has_technology = tech_combat_computers_3
 	has_technology = tech_hyper_drive_3
-	has_technology = tech_mass_drivers_1
+	has_technology = tech_mass_drivers_3
 	has_technology = tech_regenerative_hull_tissue
 	has_technology = tech_sensors_4
 	has_technology = tech_shield_hardeners_2
@@ -409,7 +409,7 @@ sap_design_titan_shield_t4_ok = {
 	is_gestalt = yes
 	has_technology = tech_combat_computers_autonomous
 	has_technology = tech_hyper_drive_3
-	has_technology = tech_mass_drivers_1
+	has_technology = tech_mass_drivers_3
 	has_technology = tech_regenerative_hull_tissue
 	has_technology = tech_sensors_4
 	has_technology = tech_shield_hardeners_2
@@ -449,7 +449,7 @@ sap_design_titan_crystal_t3_ok = {
 	has_technology = tech_combat_computers_3
 	has_technology = tech_crystal_armor_2
 	has_technology = tech_hyper_drive_3
-	has_technology = tech_mass_drivers_1
+	has_technology = tech_mass_drivers_3
 	has_technology = tech_regenerative_hull_tissue
 	has_technology = tech_sensors_4
 	has_technology = tech_thrusters_4
@@ -464,7 +464,7 @@ sap_design_titan_crystal_t4_ok = {
 	has_technology = tech_combat_computers_autonomous
 	has_technology = tech_crystal_armor_2
 	has_technology = tech_hyper_drive_3
-	has_technology = tech_mass_drivers_1
+	has_technology = tech_mass_drivers_3
 	has_technology = tech_regenerative_hull_tissue
 	has_technology = tech_sensors_4
 	has_technology = tech_thrusters_4
@@ -522,9 +522,10 @@ sap_need_177743 = {
 	}
 }
 
-sap_need_374069 = {
+sap_need_80212 = {
 	free_amenities < 0
 	owner = { is_regular_empire = yes has_valid_civic = civic_shared_burden }
+	NOR = { has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -537,12 +538,13 @@ sap_need_374069 = {
 	}
 }
 
-sap_need_505481 = {
+sap_need_392100 = {
 	free_amenities < 0
 	owner = {
 		is_regular_empire = yes
 		NOT = { has_valid_civic = civic_shared_burden }
 	}
+	NOR = { has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = { has_building = building_low_tech_capital }
 	NOT = {
 		OR = {
@@ -664,9 +666,14 @@ sap_need_222720 = {
 	owner = { is_hive_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_hive_node value >= 2 } } } }
 }
 
-sap_need_841593 = {
+sap_need_809454 = {
+	owner = { NOT = { is_hive_empire = yes } has_valid_civic = civic_machine_servitor } NOT = { OR = { AND = { num_buildings = { type = building_organic_sanctuary value >= 2 } } } }
+}
+
+sap_need_388560 = {
 	owner = {
 		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		is_machine_empire = yes
 		NOT = { has_valid_civic = civic_machine_servitor }
 	}
@@ -679,15 +686,46 @@ sap_need_841593 = {
 	}
 }
 
-sap_need_561601 = {
-	owner = { NOT = { is_hive_empire = yes } NOT = { is_machine_empire = yes } is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_temple value >= 2 } } } }
-}
-
-sap_need_718179 = {
+sap_need_701359 = {
 	owner = {
 		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
+		NOT = { is_machine_empire = yes }
+		is_spiritualist = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_temple value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_692870 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		NOT = { is_spiritualist = yes }
+		has_make_spiritualist_perk = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_temple value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_667188 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_spiritualist = yes }
+		NOT = { has_make_spiritualist_perk = yes }
 		is_megacorp = yes
 	}
 	NOT = {
@@ -699,11 +737,13 @@ sap_need_718179 = {
 	}
 }
 
-sap_need_181602 = {
+sap_need_100480 = {
 	owner = {
 		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		NOT = { is_spiritualist = yes }
+		NOT = { has_make_spiritualist_perk = yes }
 		NOT = { is_megacorp = yes }
 	}
 	NOT = {
@@ -781,13 +821,32 @@ sap_need_815280 = {
 	}
 }
 
-sap_need_826089 = {
+sap_need_493405 = {
 	owner = {
 		NOT = { has_valid_civic = civic_entropy_drinkers }
 		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
 		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
 		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
 		NOT = { is_memorialist_empire = yes }
+		has_valid_civic = civic_machine_servitor
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_trophy_vault value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_362034 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		NOT = { is_memorialist_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		is_machine_empire = yes
 	}
 	NOT = {
@@ -799,13 +858,14 @@ sap_need_826089 = {
 	}
 }
 
-sap_need_851989 = {
+sap_need_61084 = {
 	owner = {
 		NOT = { has_valid_civic = civic_entropy_drinkers }
 		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
 		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
 		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
 		NOT = { is_memorialist_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		is_hive_empire = yes
 	}
@@ -818,13 +878,14 @@ sap_need_851989 = {
 	}
 }
 
-sap_need_175380 = {
+sap_need_88335 = {
 	owner = {
 		NOT = { has_valid_civic = civic_entropy_drinkers }
 		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
 		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
 		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
 		NOT = { is_memorialist_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		NOT = { is_hive_empire = yes }
 		is_megacorp = yes
@@ -838,13 +899,14 @@ sap_need_175380 = {
 	}
 }
 
-sap_need_717090 = {
+sap_need_293560 = {
 	owner = {
 		NOT = { has_valid_civic = civic_entropy_drinkers }
 		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
 		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
 		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
 		NOT = { is_memorialist_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		NOT = { is_hive_empire = yes }
 		NOT = { is_megacorp = yes }
@@ -861,7 +923,8 @@ sap_need_717090 = {
 	}
 }
 
-sap_need_666055 = {
+sap_need_463910 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -877,8 +940,9 @@ sap_need_666055 = {
 	}
 }
 
-sap_need_5618 = {
+sap_need_365242 = {
 	owner = { country_uses_consumer_goods = yes }
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -894,8 +958,8 @@ sap_need_5618 = {
 	}
 }
 
-sap_need_313380 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
+sap_need_316897 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
 }
 
 sap_need_195261 = {
@@ -921,8 +985,8 @@ sap_need_113934 = {
 	has_volatile_motes_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_mote_harvesters value >= 1 } } } }
 }
 
-sap_need_111716 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
+sap_need_160228 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
 }
 
 sap_need_288575 = {
@@ -948,8 +1012,8 @@ sap_need_225503 = {
 	has_rare_crystals_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_crystal_mines value >= 1 } } } }
 }
 
-sap_need_622252 = {
-	owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
+sap_need_258985 = {
+	owner = { is_machine_empire = no } NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
 }
 
 sap_need_606579 = {
@@ -972,8 +1036,8 @@ sap_need_606579 = {
 	}
 }
 
-sap_need_673913 = {
-	has_exotic_gases_deposit = yes owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+sap_need_288510 = {
+	has_exotic_gases_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
 }
 
 sap_need_250736 = {
@@ -1060,51 +1124,97 @@ sap_need_368739 = {
 	owner = { is_machine_empire = no } has_building = building_farming_districts_1
 }
 
-sap_need_259689 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_research_efficiency_1 value >= 1 } } } }
+sap_need_255702 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_research_efficiency_1 value >= 1 } } } }
 }
 
-sap_need_595269 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_research_upkeep_1 value >= 1 } } } }
+sap_need_692763 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_research_upkeep_1 value >= 1 } } } }
 }
 
-sap_need_888879 = {
-	owner = { is_regular_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_institute value >= 1 } } } }
+sap_need_551511 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
+	owner = { is_regular_empire = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_institute value >= 1 }
+			}
+		}
+	}
 }
 
-sap_need_481415 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_foundry_efficiency_1 value >= 1 } } } }
+sap_need_639867 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony } NOT = { OR = { AND = { num_buildings = { type = building_foundry_efficiency_1 value >= 1 } } } }
 }
 
-sap_need_509520 = {
-	owner = { country_uses_consumer_goods = yes } NOT = { OR = { AND = { num_buildings = { type = building_factory_efficiency_1 value >= 1 } } } }
+sap_need_629147 = {
+	owner = { country_uses_consumer_goods = yes }
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_factory_efficiency_1 value >= 1 }
+			}
+		}
+	}
 }
 
-sap_need_165220 = {
-	owner = { is_regular_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_ministry_production value >= 1 } } } }
+sap_need_686419 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
+	owner = { is_regular_empire = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_ministry_production value >= 1 }
+			}
+		}
+	}
 }
 
-sap_need_344711 = {
-	owner = { is_gestalt = yes } NOT = { OR = { AND = { num_buildings = { type = building_production_center value >= 1 } } } }
+sap_need_105548 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony } owner = { is_gestalt = yes } NOT = { OR = { AND = { num_buildings = { type = building_production_center value >= 1 } } } }
 }
 
 sap_need_590880 = {
 	owner = { is_machine_empire = yes NOT = { has_valid_civic = civic_machine_servitor } } NOT = { OR = { AND = { num_buildings = { type = building_alpha_hub value >= 1 } } } }
 }
 
-sap_need_630974 = {
-	owner = { is_regular_empire = yes is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_citadel_of_faith value >= 1 } } } }
+sap_need_444356 = {
+	owner = {
+		OR = {
+			is_spiritualist = yes
+			AND = { is_gestalt = no has_make_spiritualist_perk = yes }
+		}
+	}
+	NOR = { has_modifier = slave_colony has_modifier = penal_colony }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_citadel_of_faith value >= 1 }
+			}
+		}
+	}
 }
 
-sap_need_221326 = {
-	owner = { is_megacorp = yes is_spiritualist = no } NOT = { OR = { AND = { num_buildings = { type = building_corporate_vault value >= 1 } } } }
+sap_need_163133 = {
+	owner = { is_megacorp = yes is_spiritualist = no has_make_spiritualist_perk = no }
+	NOR = { has_modifier = slave_colony has_modifier = penal_colony }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_corporate_vault value >= 1 }
+			}
+		}
+	}
 }
 
-sap_need_313235 = {
+sap_need_579350 = {
 	owner = {
 		is_machine_empire = no is_spiritualist = no is_megacorp = no
 		OR = { is_hive_empire = yes has_make_spiritualist_perk = no }
 	}
+	NOR = { has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1112,6 +1222,10 @@ sap_need_313235 = {
 			}
 		}
 	}
+}
+
+sap_need_374919 = {
+	owner = { has_valid_civic = civic_machine_servitor } NOR = { has_modifier = slave_colony } NOT = { OR = { AND = { num_buildings = { type = building_trophy_vault value >= 1 } } } }
 }
 
 sap_need_421634 = {
@@ -1138,7 +1252,8 @@ sap_need_42478 = {
 	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_research_society value < 2 }
 }
 
-sap_need_481020 = {
+sap_need_407871 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1154,7 +1269,8 @@ sap_need_481020 = {
 	}
 }
 
-sap_need_301987 = {
+sap_need_687506 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1170,7 +1286,8 @@ sap_need_301987 = {
 	}
 }
 
-sap_need_698331 = {
+sap_need_87284 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1186,7 +1303,8 @@ sap_need_698331 = {
 	}
 }
 
-sap_need_831557 = {
+sap_need_787501 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony has_modifier = penal_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1291,9 +1409,14 @@ sap_need_706700 = {
 	owner = { is_hive_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_hive_node value >= 4 } } } }
 }
 
-sap_need_69095 = {
+sap_need_638097 = {
+	owner = { NOT = { is_hive_empire = yes } has_valid_civic = civic_machine_servitor } NOT = { OR = { AND = { num_buildings = { type = building_organic_sanctuary value >= 4 } } } }
+}
+
+sap_need_618053 = {
 	owner = {
 		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		is_machine_empire = yes
 		NOT = { has_valid_civic = civic_machine_servitor }
 	}
@@ -1306,15 +1429,46 @@ sap_need_69095 = {
 	}
 }
 
-sap_need_235141 = {
-	owner = { NOT = { is_hive_empire = yes } NOT = { is_machine_empire = yes } is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_temple value >= 4 } } } }
-}
-
-sap_need_552089 = {
+sap_need_688205 = {
 	owner = {
 		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
+		NOT = { is_machine_empire = yes }
+		is_spiritualist = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_temple value >= 4 }
+			}
+		}
+	}
+}
+
+sap_need_26420 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
 		NOT = { is_machine_empire = yes }
 		NOT = { is_spiritualist = yes }
+		has_make_spiritualist_perk = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_temple value >= 4 }
+			}
+		}
+	}
+}
+
+sap_need_335542 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { has_valid_civic = civic_machine_servitor }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_spiritualist = yes }
+		NOT = { has_make_spiritualist_perk = yes }
 		NOT = { is_megacorp = yes }
 	}
 	NOT = {
@@ -1350,7 +1504,8 @@ sap_need_186216 = {
 	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_foundry value < 2 }
 }
 
-sap_need_341799 = {
+sap_need_684143 = {
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1378,8 +1533,8 @@ sap_need_341799 = {
 	}
 }
 
-sap_need_85687 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_foundry_upkeep_1 value >= 1 } } } }
+sap_need_341884 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_foundry_upkeep_1 value >= 1 } } } }
 }
 
 sap_need_687522 = {
@@ -1406,8 +1561,9 @@ sap_need_637043 = {
 	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 2 }
 }
 
-sap_need_109817 = {
+sap_need_278179 = {
 	owner = { country_uses_consumer_goods = yes }
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
 	NOT = {
 		OR = {
 			AND = {
@@ -1435,8 +1591,16 @@ sap_need_109817 = {
 	}
 }
 
-sap_need_774394 = {
-	owner = { country_uses_consumer_goods = yes } NOT = { OR = { AND = { num_buildings = { type = building_factory_upkeep_1 value >= 1 } } } }
+sap_need_636915 = {
+	owner = { country_uses_consumer_goods = yes }
+	NOR = { has_modifier = resort_colony has_modifier = slave_colony }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_factory_upkeep_1 value >= 1 }
+			}
+		}
+	}
 }
 
 sap_need_571542 = {
@@ -1467,28 +1631,28 @@ sap_need_445332 = {
 	num_free_districts = { type = district_generator value >= 1 }
 }
 
-sap_need_640242 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
+sap_need_36275 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
 }
 
 sap_need_579036 = {
 	has_rare_crystals_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_crystal_mines value >= 1 } } } }
 }
 
-sap_need_419165 = {
-	owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
+sap_need_688062 = {
+	owner = { is_machine_empire = no } NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
 }
 
-sap_need_669132 = {
-	has_exotic_gases_deposit = yes owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+sap_need_510841 = {
+	has_exotic_gases_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
 }
 
 sap_need_782006 = {
 	num_free_districts = { type = district_mining value >= 1 }
 }
 
-sap_need_776389 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
+sap_need_408080 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
 }
 
 sap_need_319582 = {
@@ -1581,14 +1745,24 @@ sap_need_481774 = {
 	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_fortress value < 2 }
 }
 
-sap_need_678911 = {
-	NOT = { OR = { AND = { num_buildings = { type = building_stronghold value >= 2 } } } }
+sap_need_809630 = {
+	NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_stronghold value >= 2 } } } }
 }
 
 sap_need_810105 = {
 	NOT = { OR = { AND = { num_buildings = { type = building_fortress value >= 1 } } } }
 }
 
-sap_need_362160 = {
-	owner = { NOT = { has_valid_civic = civic_reanimated_armies } } NOT = { OR = { AND = { num_buildings = { type = building_military_academy value >= 1 } } } }
+sap_need_387414 = {
+	NOR = { has_modifier = resort_colony has_modifier = penal_colony }
+	owner = {
+		NOT = { has_valid_civic = civic_reanimated_armies }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_military_academy value >= 1 }
+			}
+		}
+	}
 }

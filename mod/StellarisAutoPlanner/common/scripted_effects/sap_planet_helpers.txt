@@ -477,7 +477,7 @@ sap_start_177743 = {
 	else = { set_variable = { which = sap_job value = 177743 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_374069 = {
+sap_start_80212 = {
 	if = {
 		limit = {
 			NOT = { has_free_slot_for_building = building_communal_housing }
@@ -541,10 +541,10 @@ sap_start_374069 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 374069 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 80212 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_505481 = {
+sap_start_392100 = {
 	if = {
 		limit = {
 			NOT = { has_free_slot_for_building = building_luxury_residence }
@@ -608,7 +608,7 @@ sap_start_505481 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 505481 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 392100 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_696623 = {
@@ -2258,7 +2258,74 @@ sap_start_222720 = {
 	else = { set_variable = { which = sap_job value = 222720 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_841593 = {
+sap_start_809454 = {
+	if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_organic_sanctuary }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_building_construction = building_organic_sanctuary }
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 18 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 900 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 38 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 900 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 400 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 33 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 400 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else = { set_variable = { which = sap_job value = 809454 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_388560 = {
 	if = {
 		limit = {
 			NOT = {
@@ -2335,10 +2402,10 @@ sap_start_841593 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 841593 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 388560 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_561601 = {
+sap_start_701359 = {
 	if = {
 		limit = {
 			NOT = {
@@ -2407,10 +2474,82 @@ sap_start_561601 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 561601 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 701359 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_718179 = {
+sap_start_692870 = {
+	if = {
+		limit = {
+			NOT = {
+				owner = { has_technology = tech_planetary_government }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 80 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_temple }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = { limit = { has_building_construction = building_temple } if = { limit = { check_variable = { which = sap_reason value = 0 } } set_variable = { which = sap_reason value = 18 } } }
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 900 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 38 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 900 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 400 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 33 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 400 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else = { set_variable = { which = sap_job value = 692870 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_667188 = {
 	if = {
 		limit = {
 			NOT = {
@@ -2487,10 +2626,10 @@ sap_start_718179 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 718179 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 667188 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_181602 = {
+sap_start_100480 = {
 	if = {
 		limit = {
 			NOT = {
@@ -2567,7 +2706,7 @@ sap_start_181602 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 181602 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 100480 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_100392 = {
@@ -2970,7 +3109,134 @@ sap_start_815280 = {
 	else = { set_variable = { which = sap_job value = 815280 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_826089 = {
+sap_start_493405 = {
+	if = {
+		limit = {
+			NOT = {
+				owner = { has_technology = tech_autocurating_vault }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 47 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_trophy_vault }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_building_construction = building_trophy_vault }
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 18 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_income_compare = { resource = rare_crystals value < 1 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 8 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = rare_crystals value < 50 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 41 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = rare_crystals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 50 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 1100 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 23 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 1100 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 600 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 35 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 600 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = { has_country_flag = sap_rare_committed }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 2 }
+		}
+	}
+	else = { set_variable = { which = sap_job value = 493405 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_362034 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3047,10 +3313,10 @@ sap_start_826089 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 826089 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 362034 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_851989 = {
+sap_start_61084 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3127,10 +3393,10 @@ sap_start_851989 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 851989 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 61084 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_175380 = {
+sap_start_88335 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3207,10 +3473,10 @@ sap_start_175380 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 175380 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 88335 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_717090 = {
+sap_start_293560 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3287,10 +3553,10 @@ sap_start_717090 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 717090 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 293560 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_666055 = {
+sap_start_463910 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3367,10 +3633,10 @@ sap_start_666055 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 666055 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 463910 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_5618 = {
+sap_start_365242 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3447,10 +3713,10 @@ sap_start_5618 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 5618 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 365242 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_313380 = {
+sap_start_316897 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3527,7 +3793,7 @@ sap_start_313380 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 313380 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 316897 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_195261 = {
@@ -3690,7 +3956,7 @@ sap_start_113934 = {
 	else = { set_variable = { which = sap_job value = 113934 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_111716 = {
+sap_start_160228 = {
 	if = {
 		limit = {
 			NOT = {
@@ -3767,7 +4033,7 @@ sap_start_111716 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 111716 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 160228 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_288575 = {
@@ -3930,7 +4196,7 @@ sap_start_225503 = {
 	else = { set_variable = { which = sap_job value = 225503 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_622252 = {
+sap_start_258985 = {
 	if = {
 		limit = {
 			NOT = {
@@ -4007,7 +4273,7 @@ sap_start_622252 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 622252 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 258985 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_606579 = {
@@ -4090,7 +4356,7 @@ sap_start_606579 = {
 	else = { set_variable = { which = sap_job value = 606579 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_673913 = {
+sap_start_288510 = {
 	if = {
 		limit = {
 			NOT = {
@@ -4167,7 +4433,7 @@ sap_start_673913 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 673913 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 288510 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_250736 = {
@@ -6732,7 +6998,7 @@ sap_start_368739 = {
 	else = { set_variable = { which = sap_job value = 368739 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_259689 = {
+sap_start_255702 = {
 	if = {
 		limit = {
 			NOT = {
@@ -6853,10 +7119,10 @@ sap_start_259689 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 259689 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 255702 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_595269 = {
+sap_start_692763 = {
 	if = {
 		limit = {
 			NOT = {
@@ -6977,10 +7243,10 @@ sap_start_595269 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 595269 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 692763 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_888879 = {
+sap_start_551511 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7101,10 +7367,10 @@ sap_start_888879 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 888879 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 551511 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_481415 = {
+sap_start_639867 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7206,10 +7472,10 @@ sap_start_481415 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 481415 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 639867 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_509520 = {
+sap_start_629147 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7311,10 +7577,10 @@ sap_start_509520 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 509520 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 629147 } set_variable = { which = sap_wait value = 20 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_165220 = {
+sap_start_686419 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7436,10 +7702,10 @@ sap_start_165220 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 165220 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 686419 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_344711 = {
+sap_start_105548 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7561,7 +7827,7 @@ sap_start_344711 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 344711 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 105548 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_590880 = {
@@ -7670,7 +7936,7 @@ sap_start_590880 = {
 	else = { set_variable = { which = sap_job value = 590880 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_630974 = {
+sap_start_444356 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7772,10 +8038,10 @@ sap_start_630974 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 630974 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 444356 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_221326 = {
+sap_start_163133 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7877,10 +8143,10 @@ sap_start_221326 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 221326 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 163133 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_313235 = {
+sap_start_579350 = {
 	if = {
 		limit = {
 			NOT = {
@@ -7982,7 +8248,131 @@ sap_start_313235 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 313235 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 579350 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_374919 = {
+	if = {
+		limit = {
+			NOT = {
+				owner = { has_technology = tech_autocurating_vault }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 47 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_trophy_vault }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_building_construction = building_trophy_vault }
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 18 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_income_compare = { resource = rare_crystals value < 1 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 8 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = rare_crystals value < 50 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 41 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = rare_crystals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 50 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 1100 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 23 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 1100 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 600 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 35 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 600 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+	}
+	else_if = {
+		limit = {
+			owner = { has_country_flag = sap_rare_committed }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 2 }
+		}
+	}
+	else = { set_variable = { which = sap_job value = 374919 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_421634 = {
@@ -8339,7 +8729,7 @@ sap_start_42478 = {
 	else = { set_variable = { which = sap_job value = 42478 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_481020 = {
+sap_start_407871 = {
 	if = {
 		limit = {
 			NOT = {
@@ -8416,10 +8806,10 @@ sap_start_481020 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 481020 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 407871 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_301987 = {
+sap_start_687506 = {
 	if = {
 		limit = {
 			NOT = {
@@ -8496,10 +8886,10 @@ sap_start_301987 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 301987 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 687506 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_698331 = {
+sap_start_87284 = {
 	if = {
 		limit = {
 			NOT = {
@@ -8576,10 +8966,10 @@ sap_start_698331 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 698331 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 87284 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_831557 = {
+sap_start_787501 = {
 	if = {
 		limit = {
 			NOT = {
@@ -8656,7 +9046,7 @@ sap_start_831557 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 831557 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 787501 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_699958 = {
@@ -9211,7 +9601,74 @@ sap_start_706700 = {
 	else = { set_variable = { which = sap_job value = 706700 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_69095 = {
+sap_start_638097 = {
+	if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_organic_sanctuary }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_building_construction = building_organic_sanctuary }
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 18 }
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 900 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 38 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 900 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 400 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 33 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 400 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else = { set_variable = { which = sap_job value = 638097 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_618053 = {
 	if = {
 		limit = {
 			NOT = {
@@ -9288,10 +9745,10 @@ sap_start_69095 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 69095 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 618053 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_235141 = {
+sap_start_688205 = {
 	if = {
 		limit = {
 			NOT = {
@@ -9360,10 +9817,82 @@ sap_start_235141 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 235141 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 688205 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_552089 = {
+sap_start_26420 = {
+	if = {
+		limit = {
+			NOT = {
+				owner = { has_technology = tech_planetary_government }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 80 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_free_slot_for_building = building_temple }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 1 }
+		}
+	}
+	else_if = { limit = { has_building_construction = building_temple } if = { limit = { check_variable = { which = sap_reason value = 0 } } set_variable = { which = sap_reason value = 18 } } }
+	else_if = {
+		limit = {
+			owner = {
+				NOT = { has_country_flag = sap_no_safety }
+			}
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 900 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 38 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 900 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				resource_stockpile_compare = { resource = minerals value < 400 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = sap_reason value = 0 }
+			}
+			set_variable = { which = sap_reason value = 33 }
+			owner = {
+				export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+			}
+			set_variable = { which = sap_short value = 400 }
+			subtract_variable = { which = sap_short value = owner.sap_stock }
+			ceiling_variable = sap_short
+		}
+		set_variable = { which = sap_hold value = 1 }
+	}
+	else = { set_variable = { which = sap_job value = 26420 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+}
+
+sap_start_335542 = {
 	if = {
 		limit = {
 			NOT = {
@@ -9440,7 +9969,7 @@ sap_start_552089 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 552089 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 335542 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_679452 = {
@@ -9797,7 +10326,7 @@ sap_start_186216 = {
 	else = { set_variable = { which = sap_job value = 186216 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_341799 = {
+sap_start_684143 = {
 	if = {
 		limit = {
 			NOT = {
@@ -9874,10 +10403,10 @@ sap_start_341799 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 341799 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 684143 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_85687 = {
+sap_start_341884 = {
 	if = {
 		limit = {
 			NOT = {
@@ -10001,7 +10530,7 @@ sap_start_85687 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 85687 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 341884 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_687522 = {
@@ -10358,7 +10887,7 @@ sap_start_637043 = {
 	else = { set_variable = { which = sap_job value = 637043 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_109817 = {
+sap_start_278179 = {
 	if = {
 		limit = {
 			NOT = {
@@ -10435,10 +10964,10 @@ sap_start_109817 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 109817 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 278179 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_774394 = {
+sap_start_636915 = {
 	if = {
 		limit = {
 			NOT = {
@@ -10562,7 +11091,7 @@ sap_start_774394 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 774394 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 636915 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_571542 = {
@@ -10991,7 +11520,7 @@ sap_start_445332 = {
 	else = { set_variable = { which = sap_job value = 445332 } set_variable = { which = sap_wait value = 8 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_640242 = {
+sap_start_36275 = {
 	if = {
 		limit = {
 			NOT = {
@@ -11066,7 +11595,7 @@ sap_start_640242 = {
 			ceiling_variable = sap_short
 		}
 	}
-	else = { set_variable = { which = sap_job value = 640242 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 36275 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_579036 = {
@@ -11147,7 +11676,7 @@ sap_start_579036 = {
 	else = { set_variable = { which = sap_job value = 579036 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_419165 = {
+sap_start_688062 = {
 	if = {
 		limit = {
 			NOT = {
@@ -11222,10 +11751,10 @@ sap_start_419165 = {
 			ceiling_variable = sap_short
 		}
 	}
-	else = { set_variable = { which = sap_job value = 419165 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 688062 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_669132 = {
+sap_start_510841 = {
 	if = {
 		limit = {
 			NOT = {
@@ -11300,7 +11829,7 @@ sap_start_669132 = {
 			ceiling_variable = sap_short
 		}
 	}
-	else = { set_variable = { which = sap_job value = 669132 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 510841 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_782006 = {
@@ -11375,7 +11904,7 @@ sap_start_782006 = {
 	else = { set_variable = { which = sap_job value = 782006 } set_variable = { which = sap_wait value = 8 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_776389 = {
+sap_start_408080 = {
 	if = {
 		limit = {
 			NOT = {
@@ -11450,7 +11979,7 @@ sap_start_776389 = {
 			ceiling_variable = sap_short
 		}
 	}
-	else = { set_variable = { which = sap_job value = 776389 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 408080 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_319582 = {
@@ -12191,7 +12720,7 @@ sap_start_481774 = {
 	else = { set_variable = { which = sap_job value = 481774 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_678911 = {
+sap_start_809630 = {
 	if = {
 		limit = {
 			NOT = {
@@ -12268,7 +12797,7 @@ sap_start_678911 = {
 		}
 		set_variable = { which = sap_hold value = 1 }
 	}
-	else = { set_variable = { which = sap_job value = 678911 } set_variable = { which = sap_wait value = 8 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 809630 } set_variable = { which = sap_wait value = 8 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_start_810105 = {
@@ -12399,7 +12928,7 @@ sap_start_810105 = {
 	else = { set_variable = { which = sap_job value = 810105 } set_variable = { which = sap_wait value = 12 } set_variable = { which = sap_hold value = 1 } }
 }
 
-sap_start_362160 = {
+sap_start_387414 = {
 	if = {
 		limit = {
 			NOT = {
@@ -12517,7 +13046,7 @@ sap_start_362160 = {
 			set_variable = { which = sap_reason value = 2 }
 		}
 	}
-	else = { set_variable = { which = sap_job value = 362160 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
+	else = { set_variable = { which = sap_job value = 387414 } set_variable = { which = sap_wait value = 16 } set_variable = { which = sap_hold value = 1 } }
 }
 
 sap_finish_job = {
@@ -12993,10 +13522,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 374069 }
+			check_variable = { which = sap_job value = 80212 }
 		}
 		if = {
-			limit = { sap_need_374069 = yes }
+			limit = { sap_need_80212 = yes }
 			if = {
 				limit = {
 					NOT = { has_free_slot_for_building = building_communal_housing }
@@ -13093,10 +13622,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 505481 }
+			check_variable = { which = sap_job value = 392100 }
 		}
 		if = {
-			limit = { sap_need_505481 = yes }
+			limit = { sap_need_392100 = yes }
 			if = {
 				limit = {
 					NOT = { has_free_slot_for_building = building_luxury_residence }
@@ -15896,10 +16425,110 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 841593 }
+			check_variable = { which = sap_job value = 809454 }
 		}
 		if = {
-			limit = { sap_need_841593 = yes }
+			limit = { sap_need_809454 = yes }
+			if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_organic_sanctuary }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_organic_sanctuary }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 900 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 38 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 900 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 400 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 33 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 400 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_organic_sanctuary }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_organic_sanctuary value = sap_before }
+					}
+					add_building = building_organic_sanctuary
+					if = {
+						limit = {
+							num_buildings = { type = building_organic_sanctuary value > sap_before }
+						}
+						owner = {
+							add_resource = { minerals = -400 }
+						}
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 388560 }
+		}
+		if = {
+			limit = { sap_need_388560 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -16010,10 +16639,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 561601 }
+			check_variable = { which = sap_job value = 701359 }
 		}
 		if = {
-			limit = { sap_need_561601 = yes }
+			limit = { sap_need_701359 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -16124,10 +16753,124 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 718179 }
+			check_variable = { which = sap_job value = 692870 }
 		}
 		if = {
-			limit = { sap_need_718179 = yes }
+			limit = { sap_need_692870 = yes }
+			if = {
+				limit = {
+					NOT = {
+						owner = { has_technology = tech_planetary_government }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 80 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_temple }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_temple }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 900 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 38 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 900 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 400 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 33 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 400 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_temple }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_temple value = sap_before }
+					}
+					add_building = building_temple
+					if = {
+						limit = {
+							num_buildings = { type = building_temple value > sap_before }
+						}
+						owner = {
+							add_resource = { minerals = -400 }
+						}
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 667188 }
+		}
+		if = {
+			limit = { sap_need_667188 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -16238,10 +16981,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 181602 }
+			check_variable = { which = sap_job value = 100480 }
 		}
 		if = {
-			limit = { sap_need_181602 = yes }
+			limit = { sap_need_100480 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -16922,10 +17665,174 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 826089 }
+			check_variable = { which = sap_job value = 493405 }
 		}
 		if = {
-			limit = { sap_need_826089 = yes }
+			limit = { sap_need_493405 = yes }
+			if = {
+				limit = {
+					NOT = {
+						owner = { has_technology = tech_autocurating_vault }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 47 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_trophy_vault }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_trophy_vault }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_income_compare = { resource = rare_crystals value < 1 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 8 }
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = rare_crystals value < 50 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 41 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = rare_crystals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 50 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 1100 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 23 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 1100 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 600 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 35 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 600 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = { has_country_flag = sap_rare_committed }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 2 }
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_trophy_vault }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_trophy_vault value = sap_before }
+					}
+					add_building = building_trophy_vault
+					if = {
+						limit = {
+							num_buildings = { type = building_trophy_vault value > sap_before }
+						}
+						owner = {
+							add_resource = { rare_crystals = -50 minerals = -600 }
+						}
+						owner = { set_country_flag = sap_rare_committed }
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 362034 }
+		}
+		if = {
+			limit = { sap_need_362034 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17036,10 +17943,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 851989 }
+			check_variable = { which = sap_job value = 61084 }
 		}
 		if = {
-			limit = { sap_need_851989 = yes }
+			limit = { sap_need_61084 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17150,10 +18057,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 175380 }
+			check_variable = { which = sap_job value = 88335 }
 		}
 		if = {
-			limit = { sap_need_175380 = yes }
+			limit = { sap_need_88335 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17264,10 +18171,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 717090 }
+			check_variable = { which = sap_job value = 293560 }
 		}
 		if = {
-			limit = { sap_need_717090 = yes }
+			limit = { sap_need_293560 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17378,10 +18285,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 666055 }
+			check_variable = { which = sap_job value = 463910 }
 		}
 		if = {
-			limit = { sap_need_666055 = yes }
+			limit = { sap_need_463910 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17492,10 +18399,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 5618 }
+			check_variable = { which = sap_job value = 365242 }
 		}
 		if = {
-			limit = { sap_need_5618 = yes }
+			limit = { sap_need_365242 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17606,10 +18513,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 313380 }
+			check_variable = { which = sap_job value = 316897 }
 		}
 		if = {
-			limit = { sap_need_313380 = yes }
+			limit = { sap_need_316897 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -17948,10 +18855,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 111716 }
+			check_variable = { which = sap_job value = 160228 }
 		}
 		if = {
-			limit = { sap_need_111716 = yes }
+			limit = { sap_need_160228 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -18290,10 +19197,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 622252 }
+			check_variable = { which = sap_job value = 258985 }
 		}
 		if = {
-			limit = { sap_need_622252 = yes }
+			limit = { sap_need_258985 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -18518,10 +19425,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 673913 }
+			check_variable = { which = sap_job value = 288510 }
 		}
 		if = {
-			limit = { sap_need_673913 = yes }
+			limit = { sap_need_288510 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -22475,10 +23382,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 259689 }
+			check_variable = { which = sap_job value = 255702 }
 		}
 		if = {
-			limit = { sap_need_259689 = yes }
+			limit = { sap_need_255702 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -22639,10 +23546,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 595269 }
+			check_variable = { which = sap_job value = 692763 }
 		}
 		if = {
-			limit = { sap_need_595269 = yes }
+			limit = { sap_need_692763 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -22803,10 +23710,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 888879 }
+			check_variable = { which = sap_job value = 551511 }
 		}
 		if = {
-			limit = { sap_need_888879 = yes }
+			limit = { sap_need_551511 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -22967,10 +23874,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 481415 }
+			check_variable = { which = sap_job value = 639867 }
 		}
 		if = {
-			limit = { sap_need_481415 = yes }
+			limit = { sap_need_639867 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -23111,10 +24018,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 509520 }
+			check_variable = { which = sap_job value = 629147 }
 		}
 		if = {
-			limit = { sap_need_509520 = yes }
+			limit = { sap_need_629147 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -23255,10 +24162,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 165220 }
+			check_variable = { which = sap_job value = 686419 }
 		}
 		if = {
-			limit = { sap_need_165220 = yes }
+			limit = { sap_need_686419 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -23429,10 +24336,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 344711 }
+			check_variable = { which = sap_job value = 105548 }
 		}
 		if = {
-			limit = { sap_need_344711 = yes }
+			limit = { sap_need_105548 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -23757,10 +24664,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 630974 }
+			check_variable = { which = sap_job value = 444356 }
 		}
 		if = {
-			limit = { sap_need_630974 = yes }
+			limit = { sap_need_444356 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -23901,10 +24808,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 221326 }
+			check_variable = { which = sap_job value = 163133 }
 		}
 		if = {
-			limit = { sap_need_221326 = yes }
+			limit = { sap_need_163133 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -24045,10 +24952,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 313235 }
+			check_variable = { which = sap_job value = 579350 }
 		}
 		if = {
-			limit = { sap_need_313235 = yes }
+			limit = { sap_need_579350 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -24176,6 +25083,170 @@ sap_finish_job = {
 						}
 						owner = {
 							add_resource = { minerals = -1800 }
+						}
+						owner = { set_country_flag = sap_rare_committed }
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 374919 }
+		}
+		if = {
+			limit = { sap_need_374919 = yes }
+			if = {
+				limit = {
+					NOT = {
+						owner = { has_technology = tech_autocurating_vault }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 47 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_trophy_vault }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_trophy_vault }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_income_compare = { resource = rare_crystals value < 1 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 8 }
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = rare_crystals value < 50 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 41 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = rare_crystals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 50 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 1100 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 23 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 1100 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 600 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 35 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 600 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = { has_country_flag = sap_rare_committed }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 2 }
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_trophy_vault }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_trophy_vault value = sap_before }
+					}
+					add_building = building_trophy_vault
+					if = {
+						limit = {
+							num_buildings = { type = building_trophy_vault value > sap_before }
+						}
+						owner = {
+							add_resource = { rare_crystals = -50 minerals = -600 }
 						}
 						owner = { set_country_flag = sap_rare_committed }
 						set_variable = { which = sap_failure value = 0 }
@@ -24801,10 +25872,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 481020 }
+			check_variable = { which = sap_job value = 407871 }
 		}
 		if = {
-			limit = { sap_need_481020 = yes }
+			limit = { sap_need_407871 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -24915,10 +25986,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 301987 }
+			check_variable = { which = sap_job value = 687506 }
 		}
 		if = {
-			limit = { sap_need_301987 = yes }
+			limit = { sap_need_687506 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -25029,10 +26100,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 698331 }
+			check_variable = { which = sap_job value = 87284 }
 		}
 		if = {
-			limit = { sap_need_698331 = yes }
+			limit = { sap_need_87284 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -25143,10 +26214,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 831557 }
+			check_variable = { which = sap_job value = 787501 }
 		}
 		if = {
-			limit = { sap_need_831557 = yes }
+			limit = { sap_need_787501 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -26187,10 +27258,110 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 69095 }
+			check_variable = { which = sap_job value = 638097 }
 		}
 		if = {
-			limit = { sap_need_69095 = yes }
+			limit = { sap_need_638097 = yes }
+			if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_organic_sanctuary }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_organic_sanctuary }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 900 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 38 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 900 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 400 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 33 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 400 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_organic_sanctuary }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_organic_sanctuary value = sap_before }
+					}
+					add_building = building_organic_sanctuary
+					if = {
+						limit = {
+							num_buildings = { type = building_organic_sanctuary value > sap_before }
+						}
+						owner = {
+							add_resource = { minerals = -400 }
+						}
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 618053 }
+		}
+		if = {
+			limit = { sap_need_618053 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -26301,10 +27472,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 235141 }
+			check_variable = { which = sap_job value = 688205 }
 		}
 		if = {
-			limit = { sap_need_235141 = yes }
+			limit = { sap_need_688205 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -26415,10 +27586,124 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 552089 }
+			check_variable = { which = sap_job value = 26420 }
 		}
 		if = {
-			limit = { sap_need_552089 = yes }
+			limit = { sap_need_26420 = yes }
+			if = {
+				limit = {
+					NOT = {
+						owner = { has_technology = tech_planetary_government }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 80 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_free_slot_for_building = building_temple }
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 1 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = { has_building_construction = building_temple }
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 18 }
+				}
+				set_variable = { which = sap_job value = 0 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						NOT = { has_country_flag = sap_no_safety }
+					}
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 900 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 38 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 900 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						resource_stockpile_compare = { resource = minerals value < 400 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { which = sap_reason value = 0 }
+					}
+					set_variable = { which = sap_reason value = 33 }
+					owner = {
+						export_resource_stockpile_to_variable = { resource = minerals variable = sap_stock }
+					}
+					set_variable = { which = sap_short value = 400 }
+					subtract_variable = { which = sap_short value = owner.sap_stock }
+					ceiling_variable = sap_short
+				}
+				set_variable = { which = sap_hold value = 1 }
+			}
+			else = {
+				set_variable = { which = sap_job value = 0 }
+				set_variable = { which = sap_failure value = 1 }
+				export_trigger_value_to_variable = {
+					trigger = num_buildings
+					parameters = { type = building_temple }
+					variable = sap_before
+				}
+				if = {
+					limit = {
+						num_buildings = { type = building_temple value = sap_before }
+					}
+					add_building = building_temple
+					if = {
+						limit = {
+							num_buildings = { type = building_temple value > sap_before }
+						}
+						owner = {
+							add_resource = { minerals = -400 }
+						}
+						set_variable = { which = sap_failure value = 0 }
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { which = sap_job value = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sap_job value = 335542 }
+		}
+		if = {
+			limit = { sap_need_335542 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -27141,10 +28426,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 341799 }
+			check_variable = { which = sap_job value = 684143 }
 		}
 		if = {
-			limit = { sap_need_341799 = yes }
+			limit = { sap_need_684143 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -27255,10 +28540,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 85687 }
+			check_variable = { which = sap_job value = 341884 }
 		}
 		if = {
-			limit = { sap_need_85687 = yes }
+			limit = { sap_need_341884 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -28031,10 +29316,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 109817 }
+			check_variable = { which = sap_job value = 278179 }
 		}
 		if = {
-			limit = { sap_need_109817 = yes }
+			limit = { sap_need_278179 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -28145,10 +29430,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 774394 }
+			check_variable = { which = sap_job value = 636915 }
 		}
 		if = {
-			limit = { sap_need_774394 = yes }
+			limit = { sap_need_636915 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -29026,10 +30311,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 640242 }
+			check_variable = { which = sap_job value = 36275 }
 		}
 		if = {
-			limit = { sap_need_640242 = yes }
+			limit = { sap_need_36275 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -29254,10 +30539,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 419165 }
+			check_variable = { which = sap_job value = 688062 }
 		}
 		if = {
-			limit = { sap_need_419165 = yes }
+			limit = { sap_need_688062 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -29368,10 +30653,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 669132 }
+			check_variable = { which = sap_job value = 510841 }
 		}
 		if = {
-			limit = { sap_need_669132 = yes }
+			limit = { sap_need_510841 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -29587,10 +30872,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 776389 }
+			check_variable = { which = sap_job value = 408080 }
 		}
 		if = {
-			limit = { sap_need_776389 = yes }
+			limit = { sap_need_408080 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -30874,10 +32159,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 678911 }
+			check_variable = { which = sap_job value = 809630 }
 		}
 		if = {
-			limit = { sap_need_678911 = yes }
+			limit = { sap_need_809630 = yes }
 			if = {
 				limit = {
 					NOT = {
@@ -31162,10 +32447,10 @@ sap_finish_job = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { which = sap_job value = 362160 }
+			check_variable = { which = sap_job value = 387414 }
 		}
 		if = {
-			limit = { sap_need_362160 = yes }
+			limit = { sap_need_387414 = yes }
 			if = {
 				limit = {
 					NOT = {

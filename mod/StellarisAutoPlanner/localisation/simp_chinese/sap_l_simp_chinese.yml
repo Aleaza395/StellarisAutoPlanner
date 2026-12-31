@@ -3,7 +3,7 @@
  decision_sap_progress: "智能规划：查看当前方案进度"
  decision_sap_progress_desc: "查看当前方案、下一项优先目标、以及正在施工等待/已暂停/已转维护等状态。"
  decision_sap_auto_design: "智能配装：自动跟随科技更新（开/关）"
- decision_sap_auto_design_desc: "默认开启：每当解锁新科技，自动把 8 类舰船设计刷新到当前科技的最高可用档位，并在缺设计时补建。再点一次可关闭。已建成的旧设计会先移除，同角色不会重复。"
+ decision_sap_auto_design_desc: "默认开启：每当解锁新科技，自动把 8 类舰船设计刷新到当前科技的最高可用档位，并在缺设计时补建。重新开启时会立即补建当前可用设计，再点一次可关闭。已建成的旧设计会先移除，同角色不会重复。"
  decision_sap_pause: "智能规划：暂停/继续当前方案"
  decision_sap_pause_desc: "暂停或恢复本殖民地的智能规划；暂停期间不推进、不扣资源，也暂停指派行政官。"
  decision_sap_cancel: "智能规划：取消当前方案"

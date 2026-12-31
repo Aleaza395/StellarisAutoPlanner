@@ -378,7 +378,7 @@ DESIGNS = {
             3: T(
                 titan(
                     "TITAN_LASER",
-                    ["LARGE_MASS_DRIVER_1"] * 6,
+                    ["LARGE_MASS_DRIVER_3"] * 6,
                     ["LARGE_SHIELD_5"] * 12,
                     ["SHIELD_HARDENER_2", "SHIELD_BOOSTER", "AUTO_REPAIR"],
                 ),
@@ -412,7 +412,7 @@ DESIGNS = {
             3: T(
                 titan(
                     "TITAN_LASER",
-                    ["LARGE_MASS_DRIVER_1"] * 6,
+                    ["LARGE_MASS_DRIVER_3"] * 6,
                     ["LARGE_CRYSTAL_ARMOR_2"] * 12,
                     ["FIRE_CONTROL_1", "ARMOR_HARDENER_2", "AUTO_REPAIR"],
                 ),

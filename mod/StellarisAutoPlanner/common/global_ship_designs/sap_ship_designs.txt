@@ -1595,19 +1595,19 @@ ship_design = {
 		slot = "mid"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_03"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_04"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_UTILITY_1"
@@ -1639,11 +1639,11 @@ ship_design = {
 		slot = "stern"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "AUX_UTILITY_1"
@@ -1706,19 +1706,19 @@ ship_design = {
 		slot = "mid"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_03"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_04"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_UTILITY_1"
@@ -1750,11 +1750,11 @@ ship_design = {
 		slot = "stern"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "AUX_UTILITY_1"
@@ -1931,19 +1931,19 @@ ship_design = {
 		slot = "mid"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_03"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_04"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_UTILITY_1"
@@ -1975,11 +1975,11 @@ ship_design = {
 		slot = "stern"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "AUX_UTILITY_1"
@@ -2042,19 +2042,19 @@ ship_design = {
 		slot = "mid"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_03"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_04"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_UTILITY_1"
@@ -2086,11 +2086,11 @@ ship_design = {
 		slot = "stern"
 		component = {
 			slot = "LARGE_GUN_01"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "LARGE_GUN_02"
-			template = "LARGE_MASS_DRIVER_1"
+			template = "LARGE_MASS_DRIVER_3"
 		}
 		component = {
 			slot = "AUX_UTILITY_1"

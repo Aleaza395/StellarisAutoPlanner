@@ -9,7 +9,7 @@ docs generated
 
 validate_mod.py
 script files: 9
-scripted effects: 242, scripted triggers: 189, decisions: 15, events: 14
+scripted effects: 248, scripted triggers: 195, decisions: 15, events: 15
 ship designs: 26
 loc keys: zh=387 en=387
 
@@ -30,15 +30,19 @@ test_cancel_and_transfer (__main__.Regression.test_cancel_and_transfer) ... ok
 test_capital_and_technology_recheck (__main__.Regression.test_capital_and_technology_recheck) ... ok
 test_deposits_and_governor (__main__.Regression.test_deposits_and_governor) ... ok
 test_economy_and_support (__main__.Regression.test_economy_and_support) ... ok
+test_fleet_sync_and_cleanup_wiring (__main__.Regression.test_fleet_sync_and_cleanup_wiring) ... ok
 test_legacy_recovery_and_pause (__main__.Regression.test_legacy_recovery_and_pause) ... ok
 test_machine_and_auto_colony (__main__.Regression.test_machine_and_auto_colony) ... ok
+test_machine_empire_can_use_gas_extractor (__main__.Regression.test_machine_empire_can_use_gas_extractor) ... ok
+test_make_spiritualist_uses_temple_for_basic_unity (__main__.Regression.test_make_spiritualist_uses_temple_for_basic_unity) ... ok
 test_mixed_tier_counts (__main__.Regression.test_mixed_tier_counts) ... ok
 test_slot_and_queue_recheck (__main__.Regression.test_slot_and_queue_recheck) ... ok
+test_special_colony_guards_cover_planned_buildings (__main__.Regression.test_special_colony_guards_cover_planned_buildings) ... ok
 test_switch_keeps_project_and_charges_on_exact_month (__main__.Regression.test_switch_keeps_project_and_charges_on_exact_month) ... ok
 test_upgrade_failure_and_success (__main__.Regression.test_upgrade_failure_and_success) ... ok
 test_zone_conflict (__main__.Regression.test_zone_conflict) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.020s
+Ran 18 tests in 0.023s
 
 OK

@@ -229,10 +229,15 @@ def emit_fleet_effects(roles: dict) -> str:
         flag = f"sap_design_{role}"
         lines.append(f"# Remove any previous SAP design for role: {role}")
         lines.append(f"sap_remove_design_{role} = {{")
-        lines.append("\tevery_owned_design = {")
-        lines.append(f"\t\tlimit = {{ has_design_flag = {flag} }}")
-        lines.append("\t\tsave_event_target_as = sap_design_remove_target")
-        lines.append("\t\tprev = { remove_ship_design = event_target:sap_design_remove_target }")
+        # Repeat removal until no matching design remains. One iterator pass
+        # only saves one event target, so a single remove would leave duplicates.
+        lines.append("\twhile = {")
+        lines.append(f"\t\tlimit = {{ any_owned_design = {{ has_design_flag = {flag} }} }}")
+        lines.append("\t\tevery_owned_design = {")
+        lines.append(f"\t\t\tlimit = {{ has_design_flag = {flag} }}")
+        lines.append("\t\t\tsave_event_target_as = sap_design_remove_target")
+        lines.append("\t\t}")
+        lines.append("\t\tremove_ship_design = event_target:sap_design_remove_target")
         lines.append("\t}")
         lines.append("}")
         lines.append("")
@@ -295,6 +300,10 @@ def emit_fleet_effects(roles: dict) -> str:
     lines.append("\tif = {")
     lines.append("\t\tlimit = { has_country_flag = sap_no_auto_design }")
     lines.append("\t\tremove_country_flag = sap_no_auto_design")
+    # Turning automatic updates back on should also fill missing designs now.
+    # Previously the toggle only changed the flag, so the player had to wait
+    # for the next technology event before any design was created.
+    lines.append("\t\tsap_auto_refresh_designs = yes")
     lines.append("\t}")
     lines.append("\telse = {")
     lines.append("\t\tset_country_flag = sap_no_auto_design")
