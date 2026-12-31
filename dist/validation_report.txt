@@ -1,0 +1,44 @@
+SAP offline verification | Stellaris 4.6.2 | game not launched
+
+build_mod.py
+Design validation passed for 8 roles / 26 designs; warnings: 0
+Plan id validation passed.
+
+make_docs.py
+docs generated
+
+validate_mod.py
+script files: 9
+scripted effects: 242, scripted triggers: 189, decisions: 15, events: 14
+ship designs: 26
+loc keys: zh=387 en=387
+
+VALIDATION PASSED - 0 errors
+
+check_script_docs.py
+FACT: add_building auto-creates a zone/district if no zone has a free slot; the mod therefore gates every add with has_free_slot_for_building.
+FACT: add_zone accepts district + zone (+ optional zone_slot/replace); the mod validates the result with num_zones before charging.
+FACT: remove_ship_design / add_ship_design take a design target (event_target / last_created_design) in country scope.
+checked 92 engine/scripted entries against local script documentation and vanilla definitions
+SCRIPT-DOC CROSS CHECK PASSED - 0 errors
+
+test_offline.py
+test_all_designs (__main__.Regression.test_all_designs) ... ok
+test_all_jobs_and_tech_references (__main__.Regression.test_all_jobs_and_tech_references) ... ok
+test_budget_retry (__main__.Regression.test_budget_retry) ... ok
+test_cancel_and_transfer (__main__.Regression.test_cancel_and_transfer) ... ok
+test_capital_and_technology_recheck (__main__.Regression.test_capital_and_technology_recheck) ... ok
+test_deposits_and_governor (__main__.Regression.test_deposits_and_governor) ... ok
+test_economy_and_support (__main__.Regression.test_economy_and_support) ... ok
+test_legacy_recovery_and_pause (__main__.Regression.test_legacy_recovery_and_pause) ... ok
+test_machine_and_auto_colony (__main__.Regression.test_machine_and_auto_colony) ... ok
+test_mixed_tier_counts (__main__.Regression.test_mixed_tier_counts) ... ok
+test_slot_and_queue_recheck (__main__.Regression.test_slot_and_queue_recheck) ... ok
+test_switch_keeps_project_and_charges_on_exact_month (__main__.Regression.test_switch_keeps_project_and_charges_on_exact_month) ... ok
+test_upgrade_failure_and_success (__main__.Regression.test_upgrade_failure_and_success) ... ok
+test_zone_conflict (__main__.Regression.test_zone_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.020s
+
+OK

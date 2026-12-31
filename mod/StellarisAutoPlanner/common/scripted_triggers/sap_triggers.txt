@@ -1,0 +1,1594 @@
+############################################################
+# Stellaris Auto Planner - fleet design tech gates         #
+############################################################
+
+sap_design_corvette_missile_t1_ok = {
+	has_technology = tech_combat_computers_1
+	has_technology = tech_corvettes
+	has_technology = tech_fission_power
+	has_technology = tech_hyper_drive_1
+	has_technology = tech_missiles_1
+	has_technology = tech_reactor_boosters_1
+	has_technology = tech_shields_1
+	has_technology = tech_ship_armor_1
+	has_technology = tech_thrusters_1
+}
+
+sap_design_corvette_missile_t2_ok = {
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_cold_fusion_power
+	has_technology = tech_combat_computers_2
+	has_technology = tech_corvettes
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_missiles_3
+	has_technology = tech_sensors_3
+	has_technology = tech_shields_3
+	has_technology = tech_ship_armor_3
+	has_technology = tech_thrusters_3
+}
+
+sap_design_corvette_missile_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_3
+	has_technology = tech_corvettes
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_corvette_missile_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_corvettes
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_corvette_missile_available = {
+	OR = {
+		sap_design_corvette_missile_t1_ok = yes
+		sap_design_corvette_missile_t2_ok = yes
+		sap_design_corvette_missile_t3_ok = yes
+		sap_design_corvette_missile_t4_ok = yes
+	}
+}
+
+sap_design_frigate_stealth_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_cloaking_2
+	has_technology = tech_combat_computers_2
+	has_technology = tech_crystal_armor_1
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_missiles_3
+	has_technology = tech_sensors_3
+	has_technology = tech_thrusters_4
+	has_technology = tech_torpedoes_1
+	has_technology = tech_torpedoes_2
+}
+
+sap_design_frigate_stealth_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_cloaking_3
+	has_technology = tech_combat_computers_3
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_torpedoes_1
+	has_technology = tech_torpedoes_3
+	has_technology = tech_zero_point_power
+}
+
+sap_design_frigate_stealth_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_cloaking_3
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_torpedoes_1
+	has_technology = tech_torpedoes_3
+	has_technology = tech_zero_point_power
+}
+
+sap_design_frigate_stealth_available = {
+	OR = {
+		sap_design_frigate_stealth_t2_ok = yes
+		sap_design_frigate_stealth_t3_ok = yes
+		sap_design_frigate_stealth_t4_ok = yes
+	}
+}
+
+sap_design_cruiser_carrier_t1_ok = {
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_cold_fusion_power
+	has_technology = tech_combat_computers_2
+	has_technology = tech_cruisers
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_kinetic_artillery_1
+	has_technology = tech_pd_tracking_1
+	has_technology = tech_reactor_boosters_1
+	has_technology = tech_sensors_3
+	has_technology = tech_shields_2
+	has_technology = tech_ship_armor_2
+	has_technology = tech_strike_craft_1
+	has_technology = tech_swarmer_missiles_1
+	has_technology = tech_thrusters_3
+}
+
+sap_design_cruiser_carrier_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_2
+	has_technology = tech_cruisers
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_kinetic_artillery_2
+	has_technology = tech_pd_tracking_2
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_3
+	has_technology = tech_shields_4
+	has_technology = tech_ship_armor_4
+	has_technology = tech_strike_craft_2
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+}
+
+sap_design_cruiser_carrier_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_3
+	has_technology = tech_cruisers
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_kinetic_artillery_2
+	has_technology = tech_pd_tracking_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_strike_craft_3
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_cruiser_carrier_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_cruisers
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_kinetic_artillery_2
+	has_technology = tech_pd_tracking_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_strike_craft_3
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_cruiser_carrier_available = {
+	OR = {
+		sap_design_cruiser_carrier_t1_ok = yes
+		sap_design_cruiser_carrier_t2_ok = yes
+		sap_design_cruiser_carrier_t3_ok = yes
+		sap_design_cruiser_carrier_t4_ok = yes
+	}
+}
+
+sap_design_cruiser_torpedo_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_2
+	has_technology = tech_cruisers
+	has_technology = tech_energy_torpedoes_1
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_missiles_3
+	has_technology = tech_pd_tracking_2
+	has_technology = tech_reactor_boosters_2
+	has_technology = tech_sensors_3
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_shields_4
+	has_technology = tech_ship_armor_4
+	has_technology = tech_strike_craft_2
+	has_technology = tech_thrusters_4
+}
+
+sap_design_cruiser_torpedo_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_3
+	has_technology = tech_cruisers
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_energy_torpedoes_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_pd_tracking_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_strike_craft_3
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_cruiser_torpedo_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_cruisers
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_energy_torpedoes_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_missiles_5
+	has_technology = tech_pd_tracking_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_strike_craft_3
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_cruiser_torpedo_available = {
+	OR = {
+		sap_design_cruiser_torpedo_t2_ok = yes
+		sap_design_cruiser_torpedo_t3_ok = yes
+		sap_design_cruiser_torpedo_t4_ok = yes
+	}
+}
+
+sap_design_battleship_arc_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_arc_emitter_1
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_2
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_lasers_4
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_3
+	has_technology = tech_shields_4
+	has_technology = tech_ship_armor_4
+	has_technology = tech_strike_craft_2
+	has_technology = tech_swarmer_missiles_1
+	has_technology = tech_thrusters_4
+}
+
+sap_design_battleship_arc_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_arc_emitter_2
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_3
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_lasers_5
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_strike_craft_3
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_battleship_arc_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_arc_emitter_2
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_lasers_5
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_strike_craft_3
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_battleship_arc_available = {
+	OR = {
+		sap_design_battleship_arc_t2_ok = yes
+		sap_design_battleship_arc_t3_ok = yes
+		sap_design_battleship_arc_t4_ok = yes
+	}
+}
+
+sap_design_battleship_ke_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_2
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_kinetic_artillery_1
+	has_technology = tech_lasers_4
+	has_technology = tech_mass_accelerator_1
+	has_technology = tech_plasma_2
+	has_technology = tech_sensors_3
+	has_technology = tech_shield_hardeners_1
+	has_technology = tech_shields_4
+	has_technology = tech_ship_armor_4
+	has_technology = tech_swarmer_missiles_1
+	has_technology = tech_thrusters_4
+}
+
+sap_design_battleship_ke_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_3
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_kinetic_artillery_2
+	has_technology = tech_lasers_5
+	has_technology = tech_mass_accelerator_2
+	has_technology = tech_plasma_3
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_hardeners_2
+	has_technology = tech_shields_5
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_battleship_ke_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_battleships
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_kinetic_artillery_2
+	has_technology = tech_lasers_5
+	has_technology = tech_mass_accelerator_2
+	has_technology = tech_plasma_3
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_hardeners_2
+	has_technology = tech_shields_5
+	has_technology = tech_swarmer_missiles_2
+	has_technology = tech_thrusters_4
+	has_technology = tech_zero_point_power
+}
+
+sap_design_battleship_ke_available = {
+	OR = {
+		sap_design_battleship_ke_t2_ok = yes
+		sap_design_battleship_ke_t3_ok = yes
+		sap_design_battleship_ke_t4_ok = yes
+	}
+}
+
+sap_design_titan_shield_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_combat_computers_2
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_mass_drivers_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_3
+	has_technology = tech_shield_hardeners_1
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_shields_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+}
+
+sap_design_titan_shield_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_combat_computers_3
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_mass_drivers_1
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_hardeners_2
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_shields_5
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+	has_technology = tech_zero_point_power
+}
+
+sap_design_titan_shield_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_mass_drivers_1
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_shield_hardeners_2
+	has_technology = tech_shield_rechargers_1
+	has_technology = tech_shields_5
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+	has_technology = tech_zero_point_power
+}
+
+sap_design_titan_shield_available = {
+	OR = {
+		sap_design_titan_shield_t2_ok = yes
+		sap_design_titan_shield_t3_ok = yes
+		sap_design_titan_shield_t4_ok = yes
+	}
+}
+
+sap_design_titan_crystal_t2_ok = {
+	has_technology = tech_antimatter_power
+	has_technology = tech_armor_hardeners_1
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_2
+	has_technology = tech_crystal_armor_1
+	has_technology = tech_hyper_drive_2
+	has_technology = tech_mass_drivers_3
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_3
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+}
+
+sap_design_titan_crystal_t3_ok = {
+	is_gestalt = no
+	has_technology = tech_armor_hardeners_2
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_3
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_mass_drivers_1
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+	has_technology = tech_zero_point_power
+}
+
+sap_design_titan_crystal_t4_ok = {
+	is_gestalt = yes
+	has_technology = tech_armor_hardeners_2
+	has_technology = tech_auxiliary_fire_control
+	has_technology = tech_combat_computers_autonomous
+	has_technology = tech_crystal_armor_2
+	has_technology = tech_hyper_drive_3
+	has_technology = tech_mass_drivers_1
+	has_technology = tech_regenerative_hull_tissue
+	has_technology = tech_sensors_4
+	has_technology = tech_thrusters_4
+	has_technology = tech_titans
+	has_technology = tech_zero_point_power
+}
+
+sap_design_titan_crystal_available = {
+	OR = {
+		sap_design_titan_crystal_t2_ok = yes
+		sap_design_titan_crystal_t3_ok = yes
+		sap_design_titan_crystal_t4_ok = yes
+	}
+}
+
+sap_need_566906 = {
+	owner = { is_hive_empire = yes } free_housing < 0
+}
+
+sap_need_193122 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } free_housing < 0
+}
+
+sap_need_739908 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } free_housing < 0
+}
+
+sap_need_390749 = {
+	free_amenities < 0
+	owner = { is_machine_empire = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_drone_megastorage value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_drone_storage value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_177743 = {
+	free_amenities < 0
+	owner = { is_hive_empire = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_expanded_warren value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_hive_warren value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_374069 = {
+	free_amenities < 0
+	owner = { is_regular_empire = yes has_valid_civic = civic_shared_burden }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_communal_housing_large value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_communal_housing value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_505481 = {
+	free_amenities < 0
+	owner = {
+		is_regular_empire = yes
+		NOT = { has_valid_civic = civic_shared_burden }
+	}
+	NOT = { has_building = building_low_tech_capital }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_paradise_dome value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_luxury_residence value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_696623 = {
+	owner = { is_hive_empire = yes } num_districts = { type = district_hive value < 1 }
+}
+
+sap_need_115540 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_districts = { type = district_nexus value < 1 }
+}
+
+sap_need_576766 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_districts = { type = district_city value < 1 }
+}
+
+sap_need_98317 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_research_unity value < 1 }
+}
+
+sap_need_247925 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_research_unity value < 1 }
+}
+
+sap_need_462460 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_research_unity value < 1 }
+}
+
+sap_need_509970 = {
+	owner = { is_hive_empire = yes } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_804818 = {
+	owner = { is_hive_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 1 }
+}
+
+sap_need_672945 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_340193 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 1 }
+}
+
+sap_need_493179 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_127257 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 1 }
+}
+
+sap_need_113743 = {
+	num_districts = { type = district_generator value < 1 }
+}
+
+sap_need_426184 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_energy value < 1 }
+}
+
+sap_need_129602 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_energy value < 1 }
+}
+
+sap_need_860747 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_energy value < 1 }
+}
+
+sap_need_325819 = {
+	num_districts = { type = district_mining value < 1 }
+}
+
+sap_need_671870 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_minerals value < 1 }
+}
+
+sap_need_496999 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_minerals value < 1 }
+}
+
+sap_need_121496 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_minerals value < 1 }
+}
+
+sap_need_719191 = {
+	owner = { is_machine_empire = no } num_districts = { type = district_farming value < 1 }
+}
+
+sap_need_898202 = {
+	owner = { is_hive_empire = yes } owner = { is_machine_empire = no } num_zones = { type = zone_food value < 1 }
+}
+
+sap_need_613313 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { is_machine_empire = no } num_zones = { type = zone_food value < 1 }
+}
+
+sap_need_515656 = {
+	owner = { is_hive_empire = yes } num_free_districts = { type = district_hive value >= 1 }
+}
+
+sap_need_339214 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_free_districts = { type = district_nexus value >= 1 }
+}
+
+sap_need_744242 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_free_districts = { type = district_city value >= 1 }
+}
+
+sap_need_222720 = {
+	owner = { is_hive_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_hive_node value >= 2 } } } }
+}
+
+sap_need_841593 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		is_machine_empire = yes
+		NOT = { has_valid_civic = civic_machine_servitor }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_uplink_node value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_561601 = {
+	owner = { NOT = { is_hive_empire = yes } NOT = { is_machine_empire = yes } is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_temple value >= 2 } } } }
+}
+
+sap_need_718179 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_spiritualist = yes }
+		is_megacorp = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_corporate_monument value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_181602 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_spiritualist = yes }
+		NOT = { is_megacorp = yes }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_bureaucratic_1 value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_100392 = {
+	owner = { has_valid_civic = civic_entropy_drinkers } NOT = { OR = { AND = { num_buildings = { type = building_lifecrypt_1 value >= 1 } } } }
+}
+
+sap_need_737546 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		has_valid_civic = civic_entropy_drinkers_corporate
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_lifecrypt_corporate_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_247296 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		has_valid_civic = civic_entropy_drinkers_hive_mind
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_lifecrypt_hive_mind_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_715196 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		has_valid_civic = civic_entropy_drinkers_machine
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_lifecrypt_machine_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_815280 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		is_memorialist_empire = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_galactic_memorial_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_826089 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		NOT = { is_memorialist_empire = yes }
+		is_machine_empire = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_simulation_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_851989 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		NOT = { is_memorialist_empire = yes }
+		NOT = { is_machine_empire = yes }
+		is_hive_empire = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_sensorium_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_175380 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		NOT = { is_memorialist_empire = yes }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_hive_empire = yes }
+		is_megacorp = yes
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_corporate_monument value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_717090 = {
+	owner = {
+		NOT = { has_valid_civic = civic_entropy_drinkers }
+		NOT = { has_valid_civic = civic_entropy_drinkers_corporate }
+		NOT = { has_valid_civic = civic_entropy_drinkers_hive_mind }
+		NOT = { has_valid_civic = civic_entropy_drinkers_machine }
+		NOT = { is_memorialist_empire = yes }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_hive_empire = yes }
+		NOT = { is_megacorp = yes }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_heritage_site value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_autochthon_monument value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_666055 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_foundry_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_5618 = {
+	owner = { country_uses_consumer_goods = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_factory_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_313380 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
+}
+
+sap_need_195261 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_generator_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_113934 = {
+	has_volatile_motes_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_mote_harvesters value >= 1 } } } }
+}
+
+sap_need_111716 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
+}
+
+sap_need_288575 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_mining_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_225503 = {
+	has_rare_crystals_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_crystal_mines value >= 1 } } } }
+}
+
+sap_need_622252 = {
+	owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
+}
+
+sap_need_606579 = {
+	owner = { is_machine_empire = no }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_farming_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_673913 = {
+	has_exotic_gases_deposit = yes owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+}
+
+sap_need_250736 = {
+	has_building = building_research_lab_2
+}
+
+sap_need_186473 = {
+	has_building = building_research_lab_1
+}
+
+sap_need_519429 = {
+	has_building = building_biolab_2
+}
+
+sap_need_388806 = {
+	has_building = building_biolab_1
+}
+
+sap_need_305890 = {
+	has_building = building_physics_lab_2
+}
+
+sap_need_707682 = {
+	has_building = building_physics_lab_1
+}
+
+sap_need_246766 = {
+	has_building = building_engineering_facility_2
+}
+
+sap_need_823145 = {
+	has_building = building_engineering_facility_1
+}
+
+sap_need_524494 = {
+	has_building = building_foundry_2
+}
+
+sap_need_522703 = {
+	has_building = building_foundry_1
+}
+
+sap_need_810336 = {
+	owner = { country_uses_consumer_goods = yes } has_building = building_factory_2
+}
+
+sap_need_848690 = {
+	owner = { country_uses_consumer_goods = yes } has_building = building_factory_1
+}
+
+sap_need_848510 = {
+	has_building = building_generator_districts_3
+}
+
+sap_need_357832 = {
+	has_building = building_generator_districts_2
+}
+
+sap_need_595372 = {
+	has_building = building_generator_districts_1
+}
+
+sap_need_780615 = {
+	has_building = building_mining_districts_3
+}
+
+sap_need_10120 = {
+	has_building = building_mining_districts_2
+}
+
+sap_need_301017 = {
+	has_building = building_mining_districts_1
+}
+
+sap_need_118638 = {
+	owner = { is_machine_empire = no } has_building = building_farming_districts_3
+}
+
+sap_need_90428 = {
+	owner = { is_machine_empire = no } has_building = building_farming_districts_2
+}
+
+sap_need_368739 = {
+	owner = { is_machine_empire = no } has_building = building_farming_districts_1
+}
+
+sap_need_259689 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_research_efficiency_1 value >= 1 } } } }
+}
+
+sap_need_595269 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_research_upkeep_1 value >= 1 } } } }
+}
+
+sap_need_888879 = {
+	owner = { is_regular_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_institute value >= 1 } } } }
+}
+
+sap_need_481415 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_foundry_efficiency_1 value >= 1 } } } }
+}
+
+sap_need_509520 = {
+	owner = { country_uses_consumer_goods = yes } NOT = { OR = { AND = { num_buildings = { type = building_factory_efficiency_1 value >= 1 } } } }
+}
+
+sap_need_165220 = {
+	owner = { is_regular_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_ministry_production value >= 1 } } } }
+}
+
+sap_need_344711 = {
+	owner = { is_gestalt = yes } NOT = { OR = { AND = { num_buildings = { type = building_production_center value >= 1 } } } }
+}
+
+sap_need_590880 = {
+	owner = { is_machine_empire = yes NOT = { has_valid_civic = civic_machine_servitor } } NOT = { OR = { AND = { num_buildings = { type = building_alpha_hub value >= 1 } } } }
+}
+
+sap_need_630974 = {
+	owner = { is_regular_empire = yes is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_citadel_of_faith value >= 1 } } } }
+}
+
+sap_need_221326 = {
+	owner = { is_megacorp = yes is_spiritualist = no } NOT = { OR = { AND = { num_buildings = { type = building_corporate_vault value >= 1 } } } }
+}
+
+sap_need_313235 = {
+	owner = {
+		is_machine_empire = no is_spiritualist = no is_megacorp = no
+		OR = { is_hive_empire = yes has_make_spiritualist_perk = no }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_autocurating_vault value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_421634 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_research_society value < 1 }
+}
+
+sap_need_751136 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_research_society value < 1 }
+}
+
+sap_need_758282 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_research_society value < 1 }
+}
+
+sap_need_392969 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_research_society value < 2 }
+}
+
+sap_need_618664 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_research_society value < 2 }
+}
+
+sap_need_42478 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_research_society value < 2 }
+}
+
+sap_need_481020 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_biolab_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_biolab_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_biolab_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_301987 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_engineering_facility_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_engineering_facility_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_engineering_facility_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_698331 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_physics_lab_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_physics_lab_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_physics_lab_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_831557 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_research_lab_3 value >= 3 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_2 value >= 1 }
+				num_buildings = { type = building_research_lab_3 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_2 value >= 2 }
+				num_buildings = { type = building_research_lab_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_2 value >= 3 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 1 }
+				num_buildings = { type = building_research_lab_3 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 1 }
+				num_buildings = { type = building_research_lab_2 value >= 1 }
+				num_buildings = { type = building_research_lab_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 1 }
+				num_buildings = { type = building_research_lab_2 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 2 }
+				num_buildings = { type = building_research_lab_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 2 }
+				num_buildings = { type = building_research_lab_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_research_lab_1 value >= 3 }
+			}
+		}
+	}
+}
+
+sap_need_699958 = {
+	owner = { is_hive_empire = yes } owner = { NOT = { has_valid_civic = civic_machine_servitor } } num_zones = { type = zone_unity value < 1 }
+}
+
+sap_need_779112 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { NOT = { has_valid_civic = civic_machine_servitor } } num_zones = { type = zone_unity value < 1 }
+}
+
+sap_need_402344 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { is_spiritualist = yes } num_zones = { type = zone_unity_spiritualist value < 1 }
+}
+
+sap_need_597376 = {
+	NOT = {
+		owner = { is_hive_empire = yes }
+	}
+	NOT = {
+		owner = { is_machine_empire = yes }
+	}
+	NOT = {
+		owner = { is_spiritualist = yes }
+	}
+	owner = {
+		NOT = { has_valid_civic = civic_machine_servitor }
+	}
+	num_zones = { type = zone_unity value < 1 }
+}
+
+sap_need_347602 = {
+	owner = { is_hive_empire = yes } owner = { NOT = { has_valid_civic = civic_machine_servitor } } num_zones = { type = zone_unity value < 2 }
+}
+
+sap_need_448909 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { NOT = { has_valid_civic = civic_machine_servitor } } num_zones = { type = zone_unity value < 2 }
+}
+
+sap_need_586991 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { is_spiritualist = yes } num_zones = { type = zone_unity_spiritualist value < 2 }
+}
+
+sap_need_776480 = {
+	NOT = {
+		owner = { is_hive_empire = yes }
+	}
+	NOT = {
+		owner = { is_machine_empire = yes }
+	}
+	NOT = {
+		owner = { is_spiritualist = yes }
+	}
+	owner = {
+		NOT = { has_valid_civic = civic_machine_servitor }
+	}
+	num_zones = { type = zone_unity value < 2 }
+}
+
+sap_need_706700 = {
+	owner = { is_hive_empire = yes } NOT = { OR = { AND = { num_buildings = { type = building_hive_node value >= 4 } } } }
+}
+
+sap_need_69095 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		is_machine_empire = yes
+		NOT = { has_valid_civic = civic_machine_servitor }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_uplink_node value >= 4 }
+			}
+		}
+	}
+}
+
+sap_need_235141 = {
+	owner = { NOT = { is_hive_empire = yes } NOT = { is_machine_empire = yes } is_spiritualist = yes } NOT = { OR = { AND = { num_buildings = { type = building_temple value >= 4 } } } }
+}
+
+sap_need_552089 = {
+	owner = {
+		NOT = { is_hive_empire = yes }
+		NOT = { is_machine_empire = yes }
+		NOT = { is_spiritualist = yes }
+		NOT = { is_megacorp = yes }
+	}
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_bureaucratic_1 value >= 4 }
+			}
+		}
+	}
+}
+
+sap_need_679452 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_515815 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_370532 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_foundry value < 1 }
+}
+
+sap_need_677427 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_401983 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_186216 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_341799 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_foundry_3 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_2 value >= 1 }
+				num_buildings = { type = building_foundry_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_2 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_1 value >= 1 }
+				num_buildings = { type = building_foundry_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_1 value >= 1 }
+				num_buildings = { type = building_foundry_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_foundry_1 value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_85687 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_foundry_upkeep_1 value >= 1 } } } }
+}
+
+sap_need_687522 = {
+	owner = { is_hive_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 1 }
+}
+
+sap_need_88626 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 1 }
+}
+
+sap_need_558508 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 1 }
+}
+
+sap_need_651832 = {
+	owner = { is_hive_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 2 }
+}
+
+sap_need_717073 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 2 }
+}
+
+sap_need_637043 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_factory value < 2 }
+}
+
+sap_need_109817 = {
+	owner = { country_uses_consumer_goods = yes }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_factory_3 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_2 value >= 1 }
+				num_buildings = { type = building_factory_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_2 value >= 2 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_1 value >= 1 }
+				num_buildings = { type = building_factory_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_1 value >= 1 }
+				num_buildings = { type = building_factory_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_factory_1 value >= 2 }
+			}
+		}
+	}
+}
+
+sap_need_774394 = {
+	owner = { country_uses_consumer_goods = yes } NOT = { OR = { AND = { num_buildings = { type = building_factory_upkeep_1 value >= 1 } } } }
+}
+
+sap_need_571542 = {
+	owner = { is_hive_empire = yes } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_301832 = {
+	owner = { is_hive_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 2 }
+}
+
+sap_need_504201 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_689730 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 2 }
+}
+
+sap_need_422414 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } NOT = { owner = { country_uses_consumer_goods = yes } } num_zones = { type = zone_foundry value < 2 }
+}
+
+sap_need_671042 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } owner = { country_uses_consumer_goods = yes } num_zones = { type = zone_industrial value < 2 }
+}
+
+sap_need_445332 = {
+	num_free_districts = { type = district_generator value >= 1 }
+}
+
+sap_need_640242 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_mineral_purification_plant value >= 1 } } } }
+}
+
+sap_need_579036 = {
+	has_rare_crystals_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_crystal_mines value >= 1 } } } }
+}
+
+sap_need_419165 = {
+	owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
+}
+
+sap_need_669132 = {
+	has_exotic_gases_deposit = yes owner = { is_machine_empire = no } NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+}
+
+sap_need_782006 = {
+	num_free_districts = { type = district_mining value >= 1 }
+}
+
+sap_need_776389 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_energy_grid value >= 1 } } } }
+}
+
+sap_need_319582 = {
+	has_volatile_motes_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_mote_harvesters value >= 1 } } } }
+}
+
+sap_need_468510 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_generator_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_generator_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_608742 = {
+	owner = { is_machine_empire = no }
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_farming_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_farming_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_821176 = {
+	owner = { is_machine_empire = no } num_free_districts = { type = district_farming value >= 1 }
+}
+
+sap_need_70944 = {
+	NOT = {
+		OR = {
+			AND = {
+				num_buildings = { type = building_mining_districts_4 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_3 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_2 value >= 1 }
+			}
+			AND = {
+				num_buildings = { type = building_mining_districts_1 value >= 1 }
+			}
+		}
+	}
+}
+
+sap_need_38361 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_fortress value < 1 }
+}
+
+sap_need_881538 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_fortress value < 1 }
+}
+
+sap_need_279946 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_fortress value < 1 }
+}
+
+sap_need_241330 = {
+	owner = { is_hive_empire = yes } num_zones = { type = zone_fortress value < 2 }
+}
+
+sap_need_721018 = {
+	NOT = { owner = { is_hive_empire = yes } } owner = { is_machine_empire = yes } num_zones = { type = zone_fortress value < 2 }
+}
+
+sap_need_481774 = {
+	NOT = { owner = { is_hive_empire = yes } } NOT = { owner = { is_machine_empire = yes } } num_zones = { type = zone_fortress value < 2 }
+}
+
+sap_need_678911 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_stronghold value >= 2 } } } }
+}
+
+sap_need_810105 = {
+	NOT = { OR = { AND = { num_buildings = { type = building_fortress value >= 1 } } } }
+}
+
+sap_need_362160 = {
+	owner = { NOT = { has_valid_civic = civic_reanimated_armies } } NOT = { OR = { AND = { num_buildings = { type = building_military_academy value >= 1 } } } }
+}

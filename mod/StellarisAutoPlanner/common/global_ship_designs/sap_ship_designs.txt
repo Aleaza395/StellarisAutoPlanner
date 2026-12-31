@@ -1,0 +1,2114 @@
+############################################################
+# Stellaris Auto Planner - fleet designs (generated file)  #
+# Every design below is validated against vanilla 4.6.2.   #
+############################################################
+
+# ------------------------------------------------------------------------
+# Missile Corvette / 炮击导弹护卫
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_CORVETTE_MISSILE_T1"
+	ship_size = corvette
+	section = {
+		template = "CORVETTE_MID_S3"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_1"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_1"
+		}
+		component = {
+			slot = "SMALL_GUN_03"
+			template = "MISSILE_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_SHIELD_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_ARMOR_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "REACTOR_BOOSTER_1"
+		}
+	}
+	required_component = "CORVETTE_FISSION_REACTOR"
+	required_component = "SHIP_THRUSTER_1"
+	required_component = "SENSOR_1"
+	required_component = "HYPER_DRIVE_1"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC"
+}
+
+ship_design = {
+	name = "SAP_CORVETTE_MISSILE_T2"
+	ship_size = corvette
+	section = {
+		template = "CORVETTE_MID_S3"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "SMALL_GUN_03"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_SHIELD_3"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_ARMOR_3"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_ARMOR_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_COLD_FUSION_REACTOR"
+	required_component = "SHIP_THRUSTER_3"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_CORVETTE_MISSILE_T3"
+	ship_size = corvette
+	section = {
+		template = "CORVETTE_MID_S3"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_03"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_ZERO_POINT_REACTOR"
+	required_component = "SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_CORVETTE_MISSILE_T3_GESTALT"
+	ship_size = corvette
+	section = {
+		template = "CORVETTE_MID_S3"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_03"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_ZERO_POINT_REACTOR"
+	required_component = "SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Stealth Torpedo Frigate / 隐身鱼雷雷击
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_FRIGATE_STEALTH_T2"
+	ship_size = frigate
+	section = {
+		template = "CORVETTE_MID_M1S1"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "TORPEDO_01"
+			template = "TORPEDO_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_4"
+			template = "SMALL_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "SMALL_UTILITY_5"
+			template = "SMALL_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "CORVETTE_CLOAKING_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_ANTIMATTER_REACTOR"
+	required_component = "SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_TORPEDO_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_FRIGATE_STEALTH_T3"
+	ship_size = frigate
+	section = {
+		template = "CORVETTE_MID_M1S1"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "TORPEDO_01"
+			template = "TORPEDO_3"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_4"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_5"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "CORVETTE_CLOAKING_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_ZERO_POINT_REACTOR"
+	required_component = "SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_TORPEDO_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_FRIGATE_STEALTH_T3_GESTALT"
+	ship_size = frigate
+	section = {
+		template = "CORVETTE_MID_M1S1"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "TORPEDO_01"
+			template = "TORPEDO_3"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_2"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_3"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_4"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "SMALL_UTILITY_5"
+			template = "SMALL_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "CORVETTE_CLOAKING_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "FIRE_CONTROL_1"
+		}
+	}
+	required_component = "CORVETTE_ZERO_POINT_REACTOR"
+	required_component = "SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_TORPEDO_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Kinetic Carrier Cruiser / 动能航母巡洋
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_CRUISER_CARRIER_T1"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_L1"
+		slot = "bow"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_1"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_2"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_1"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_1"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_1"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_2"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_M1"
+		slot = "stern"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "REACTOR_BOOSTER_1"
+		}
+	}
+	required_component = "CRUISER_COLD_FUSION_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_3"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_CARRIER_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_CRUISER_CARRIER_T2"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_L1"
+		slot = "bow"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_4"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_2"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_2"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_4"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_M1"
+		slot = "stern"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "CRUISER_ANTIMATTER_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_CARRIER_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_CRUISER_CARRIER_T3"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_L1"
+		slot = "bow"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_M1"
+		slot = "stern"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "CRUISER_ZERO_POINT_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_CARRIER_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_CRUISER_CARRIER_T3_GESTALT"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_L1"
+		slot = "bow"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_M1"
+		slot = "stern"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "CRUISER_ZERO_POINT_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_CARRIER_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Torpedo Carrier Cruiser / 鱼雷航母巡洋（对虫灾/战列）
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_CRUISER_TORPEDO_T2"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_M1S2"
+		slot = "bow"
+		component = {
+			slot = "TORPEDO_01"
+			template = "ENERGY_TORPEDO_1"
+		}
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_4"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_2"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_2"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_ARMOR_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_SHIELD_4"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_SHIELD_4"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_S2"
+		slot = "stern"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "REACTOR_BOOSTER_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "SHIELD_BOOSTER"
+		}
+	}
+	required_component = "CRUISER_ANTIMATTER_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_CARRIER_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_CRUISER_TORPEDO_T3"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_M1S2"
+		slot = "bow"
+		component = {
+			slot = "TORPEDO_01"
+			template = "ENERGY_TORPEDO_2"
+		}
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_S2"
+		slot = "stern"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "SHIELD_BOOSTER"
+		}
+	}
+	required_component = "CRUISER_ZERO_POINT_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_CARRIER_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_CRUISER_TORPEDO_T3_GESTALT"
+	ship_size = cruiser
+	section = {
+		template = "CRUISER_BOW_M1S2"
+		slot = "bow"
+		component = {
+			slot = "TORPEDO_01"
+			template = "ENERGY_TORPEDO_2"
+		}
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_MID_S2HB"
+		slot = "mid"
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_1"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_2"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_3"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "MEDIUM_UTILITY_4"
+			template = "MEDIUM_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "CRUISER_STERN_S2"
+		slot = "stern"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "MISSILE_5"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "SHIELD_BOOSTER"
+		}
+	}
+	required_component = "CRUISER_ZERO_POINT_REACTOR"
+	required_component = "CRUISER_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_CARRIER_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Arc Carrier Battleship / 电弧航母战列舰
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_BATTLESHIP_ARC_T2"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "ARC_EMITTER_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_4"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_M4SHB"
+		slot = "mid"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "MEDIUM_GUN_03"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "MEDIUM_GUN_04"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_ARMOR_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_ARMOR_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_ARMOR_4"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_XRAY_LASER"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "BATTLESHIP_ANTIMATTER_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_BATTLESHIP_ARC_T3"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "ARC_EMITTER_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_M4SHB"
+		slot = "mid"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_03"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_04"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_GAMMA_LASER"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "BATTLESHIP_ZERO_POINT_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_BATTLESHIP_ARC_T3_GESTALT"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "ARC_EMITTER_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_M4SHB"
+		slot = "mid"
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_03"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_04"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_GAMMA_LASER"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "BATTLESHIP_ZERO_POINT_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Kinetic-Energy Battleship / 动能能量战列舰（对堕落帝国）
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_BATTLESHIP_KE_T2"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "MASS_ACCELERATOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_ARMOR_4"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_L2M2"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_XRAY_LASER"
+		}
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_ARMOR_4"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_PLASMA_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_HARDENER_1"
+		}
+	}
+	required_component = "BATTLESHIP_ANTIMATTER_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_LINE_ADVANCED"
+}
+
+ship_design = {
+	name = "SAP_BATTLESHIP_KE_T3"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "MASS_ACCELERATOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_L2M2"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_2"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_GAMMA_LASER"
+		}
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_PLASMA_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_HARDENER_2"
+		}
+	}
+	required_component = "BATTLESHIP_ZERO_POINT_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_LINE_SAPIENT"
+}
+
+ship_design = {
+	name = "SAP_BATTLESHIP_KE_T3_GESTALT"
+	ship_size = battleship
+	section = {
+		template = "BATTLESHIP_BOW_M2S4"
+		slot = "bow"
+		component = {
+			slot = "EXTRA_LARGE_01"
+			template = "MASS_ACCELERATOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_MID_L2M2"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "KINETIC_ARTILLERY_2"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_GAMMA_LASER"
+		}
+		component = {
+			slot = "MEDIUM_GUN_01"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "MEDIUM_GUN_02"
+			template = "SWARMER_MISSILE_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "BATTLESHIP_STERN_L1"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_PLASMA_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_HARDENER_2"
+		}
+	}
+	required_component = "BATTLESHIP_ZERO_POINT_REACTOR"
+	required_component = "BATTLESHIP_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_LINE_AUTONOMOUS"
+}
+
+# ------------------------------------------------------------------------
+# Titan - Full Shield (Quantum Destabilizer) / 泰坦·全盾（量子去稳器）
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_TITAN_SHIELD_T2"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_4"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_4"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_4"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "SHIELD_HARDENER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_BOOSTER"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ANTIMATTER_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED"
+	required_component = "SHIP_AURA_QUANTUM_DESTABILIZER"
+}
+
+ship_design = {
+	name = "SAP_TITAN_SHIELD_T3"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_5"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_5"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "SHIELD_HARDENER_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_BOOSTER"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ZERO_POINT_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_SAPIENT"
+	required_component = "SHIP_AURA_QUANTUM_DESTABILIZER"
+}
+
+ship_design = {
+	name = "SAP_TITAN_SHIELD_T3_GESTALT"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_5"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_SHIELD_5"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_SHIELD_5"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "SHIELD_HARDENER_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "SHIELD_BOOSTER"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ZERO_POINT_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_AUTONOMOUS"
+	required_component = "SHIP_AURA_QUANTUM_DESTABILIZER"
+}
+
+# ------------------------------------------------------------------------
+# Titan - Crystal Armor (Subspace Snare) / 泰坦·水晶甲（亚空间陷阱）
+# ------------------------------------------------------------------------
+ship_design = {
+	name = "SAP_TITAN_CRYSTAL_T2"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_1"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_3"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "ARMOR_HARDENER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ANTIMATTER_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_3"
+	required_component = "HYPER_DRIVE_2"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED"
+	required_component = "SHIP_AURA_SUBSPACE_SNARE"
+}
+
+ship_design = {
+	name = "SAP_TITAN_CRYSTAL_T3"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "ARMOR_HARDENER_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ZERO_POINT_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_SAPIENT"
+	required_component = "SHIP_AURA_SUBSPACE_SNARE"
+}
+
+ship_design = {
+	name = "SAP_TITAN_CRYSTAL_T3_GESTALT"
+	ship_size = titan
+	section = {
+		template = "TITAN_BOW"
+		slot = "bow"
+		component = {
+			slot = "TITANIC_01"
+			template = "TITAN_LASER"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "TITAN_MID"
+		slot = "mid"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_03"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_04"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_UTILITY_1"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_2"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_3"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_4"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_5"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+		component = {
+			slot = "LARGE_UTILITY_6"
+			template = "LARGE_CRYSTAL_ARMOR_2"
+		}
+	}
+	section = {
+		template = "TITAN_STERN"
+		slot = "stern"
+		component = {
+			slot = "LARGE_GUN_01"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "LARGE_GUN_02"
+			template = "LARGE_MASS_DRIVER_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_1"
+			template = "FIRE_CONTROL_1"
+		}
+		component = {
+			slot = "AUX_UTILITY_2"
+			template = "ARMOR_HARDENER_2"
+		}
+		component = {
+			slot = "AUX_UTILITY_3"
+			template = "AUTO_REPAIR"
+		}
+	}
+	required_component = "TITAN_ZERO_POINT_REACTOR"
+	required_component = "TITAN_SHIP_THRUSTER_4"
+	required_component = "SENSOR_4"
+	required_component = "HYPER_DRIVE_3"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_AUTONOMOUS"
+	required_component = "SHIP_AURA_SUBSPACE_SNARE"
+}

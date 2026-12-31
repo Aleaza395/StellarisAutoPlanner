@@ -1,0 +1,65 @@
+############################################################
+# Stellaris Auto Planner - planet decisions                #
+############################################################
+
+decision_sap_open_menu = {
+	owned_planets_only = yes
+	icon = decision_resources
+	sound = event_administrative_work
+	potential = {
+		uses_district_set = standard
+		is_special_colony_type = no
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			is_nomadic = no
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		planet_event = { id = sap.1 }
+	}
+	ai_weight = { weight = 0 }
+}
+
+decision_sap_progress = {
+	owned_planets_only = yes
+	icon = decision_resources
+	sound = event_administrative_work
+	potential = {
+		has_planet_flag = sap_plan_active
+	}
+	allow = { always = yes }
+	effect = {
+		planet_event = { id = sap.13 }
+	}
+	ai_weight = { weight = 0 }
+}
+
+decision_sap_pause = {
+	owned_planets_only = yes
+	icon = decision_unity_symbol
+	sound = event_administrative_work
+	potential = {
+		has_planet_flag = sap_plan_active
+	}
+	allow = { always = yes }
+	effect = {
+		sap_toggle_pause = yes
+	}
+	ai_weight = { weight = 0 }
+}
+
+decision_sap_cancel = {
+	owned_planets_only = yes
+	icon = decision_resources
+	sound = event_administrative_work
+	potential = {
+		has_planet_flag = sap_plan_active
+	}
+	allow = { always = yes }
+	effect = {
+		sap_cancel_plan = yes
+	}
+	ai_weight = { weight = 0 }
+}

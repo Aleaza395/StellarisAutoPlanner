@@ -1,0 +1,7 @@
+# Preserve the exact files produced by the mod generator and installer.
+mod/** -text
+dist/** -text
+*.py text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

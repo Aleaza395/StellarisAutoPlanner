@@ -1,0 +1,19 @@
+on_monthly_pulse_country = {
+	events = { sap.20 }
+}
+
+on_tech_increased = {
+	events = { sap.22 }
+}
+
+on_colonized = {
+	events = { sap.23 }
+}
+
+on_colony_transfer = {
+	events = { sap.24 }
+}
+
+on_colony_destroyed = {
+	events = { sap.24 }
+}

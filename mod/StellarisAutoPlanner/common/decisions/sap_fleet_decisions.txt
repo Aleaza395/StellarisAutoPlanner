@@ -1,0 +1,242 @@
+############################################################
+# Stellaris Auto Planner - fleet design decisions          #
+# Shown on the capital planet only (planet decisions).     #
+############################################################
+
+decision_sap_design_corvette_missile = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_corvette_missile_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_corvette_missile = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_frigate_stealth = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_frigate_stealth_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_frigate_stealth = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_cruiser_carrier = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_cruiser_carrier_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_cruiser_carrier = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_cruiser_torpedo = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_cruiser_torpedo_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_cruiser_torpedo = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_battleship_arc = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_battleship_arc_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_battleship_arc = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_battleship_ke = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_battleship_ke_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_battleship_ke = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_titan_shield = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_titan_shield_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_titan_shield = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_design_titan_crystal = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = {
+		owner = { sap_design_titan_crystal_available = yes }
+	}
+	effect = {
+		owner = { sap_build_design_titan_crystal = yes }
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sap_refresh_all_designs = {
+	owned_planets_only = yes
+	icon = decision_ship_in_orbit
+	sound = event_administrative_work
+	important = yes
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		owner = { sap_refresh_all_designs = yes }
+	}
+	ai_weight = { weight = 0 }
+}
+
+decision_sap_fleet_advice = {
+	owned_planets_only = yes
+	icon = decision_federation_fleet
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = { is_ai = no }
+	}
+	allow = { always = yes }
+	effect = {
+		owner = { country_event = { id = sap.30 } }
+	}
+	ai_weight = { weight = 0 }
+}
+
+decision_sap_auto_design = {
+	owned_planets_only = yes
+	icon = decision_ship_in_orbit
+	sound = event_administrative_work
+	potential = {
+		is_capital = yes
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		owner = { sap_toggle_auto_design = yes }
+	}
+	ai_weight = { weight = 0 }
+}

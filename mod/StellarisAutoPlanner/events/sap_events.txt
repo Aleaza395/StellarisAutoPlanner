@@ -1,0 +1,1032 @@
+namespace = sap
+
+planet_event = {
+	id = sap.1
+	picture = GFX_evt_colony_settlement
+	title = sap.1.name
+	desc = sap.1.desc
+	is_triggered_only = yes
+	option = { name = sap.1.a sap_plan_auto = yes }
+	option = { name = sap.1.b planet_event = { id = sap.2 } }
+	option = { name = sap.1.c planet_event = { id = sap.3 } }
+	option = { name = sap.1.d planet_event = { id = sap.4 } }
+	option = { name = sap.1.e trigger = { has_planet_flag = sap_plan_active } sap_toggle_pause = yes }
+	option = {
+		name = sap.1.f
+		trigger = { owner = { NOT = { has_country_flag = sap_auto_colonies } } }
+		owner = {
+			set_country_flag = sap_auto_colonies
+		}
+	}
+	option = {
+		name = sap.1.g
+		trigger = { owner = { has_country_flag = sap_auto_colonies } }
+		owner = { remove_country_flag = sap_auto_colonies }
+	}
+}
+
+planet_event = {
+	id = sap.2
+	picture = GFX_evt_colony_settlement
+	title = sap.2.name
+	desc = sap.2.desc
+	is_triggered_only = yes
+	option = { name = sap.2.a trigger = { is_capital = yes } sap_plan_start_capital = yes }
+	option = { name = sap.2.b sap_plan_start_research = yes }
+	option = { name = sap.2.c sap_plan_start_unity = yes }
+	option = { name = sap.2.d planet_event = { id = sap.1 } }
+}
+
+planet_event = {
+	id = sap.3
+	picture = GFX_evt_colony_settlement
+	title = sap.3.name
+	desc = sap.3.desc
+	is_triggered_only = yes
+	option = { name = sap.3.a sap_plan_start_foundry = yes }
+	option = { name = sap.3.b trigger = { owner = { country_uses_consumer_goods = yes } } sap_plan_start_factory = yes }
+	option = { name = sap.3.c trigger = { owner = { country_uses_consumer_goods = yes } } sap_plan_start_industry = yes }
+	option = { name = sap.3.d sap_plan_start_energy = yes }
+	option = { name = sap.3.e sap_plan_start_mining = yes }
+	option = { name = sap.3.f trigger = { owner = { is_machine_empire = no } } sap_plan_start_farming = yes }
+	option = { name = sap.3.g planet_event = { id = sap.1 } }
+}
+
+planet_event = {
+	id = sap.4
+	picture = GFX_evt_colony_settlement
+	title = sap.4.name
+	desc = sap.4.desc
+	is_triggered_only = yes
+	option = { name = sap.4.a sap_plan_start_fortress = yes }
+	option = { name = sap.4.b trigger = { has_planet_flag = sap_plan_active } sap_cancel_plan = yes }
+	option = { name = sap.4.governors.on trigger = { owner = { has_country_flag = sap_no_governors } } owner = { remove_country_flag = sap_no_governors } }
+	option = { name = sap.4.governors.off trigger = { owner = { NOT = { has_country_flag = sap_no_governors } } } owner = { set_country_flag = sap_no_governors } }
+	option = { name = sap.4.safety.on trigger = { owner = { has_country_flag = sap_no_safety } } owner = { remove_country_flag = sap_no_safety } }
+	option = { name = sap.4.safety.off trigger = { owner = { NOT = { has_country_flag = sap_no_safety } } } owner = { set_country_flag = sap_no_safety } }
+	option = { name = sap.4.c planet_event = { id = sap.1 } }
+}
+
+planet_event = {
+	id = sap.10
+	picture = GFX_evt_colony_settlement
+	title = sap.10.name
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } }
+		text = sap.10.desc.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } }
+		text = sap.10.desc.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } }
+		text = sap.10.desc.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } }
+		text = sap.10.desc.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } }
+		text = sap.10.desc.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } }
+		text = sap.10.desc.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } }
+		text = sap.10.desc.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } }
+		text = sap.10.desc.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } }
+		text = sap.10.desc.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } }
+		text = sap.10.desc.10
+	}
+	is_triggered_only = yes
+	option = { name = sap.10.a }
+}
+
+planet_event = {
+	id = sap.11
+	picture = GFX_evt_colony_settlement
+	title = sap.11.name
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } }
+		text = sap.11.desc.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } }
+		text = sap.11.desc.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } }
+		text = sap.11.desc.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } }
+		text = sap.11.desc.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } }
+		text = sap.11.desc.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } }
+		text = sap.11.desc.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } }
+		text = sap.11.desc.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } }
+		text = sap.11.desc.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } }
+		text = sap.11.desc.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } }
+		text = sap.11.desc.10
+	}
+	is_triggered_only = yes
+	option = { name = sap.11.a }
+}
+
+planet_event = {
+	id = sap.12
+	picture = GFX_evt_colony_settlement
+	title = sap.12.name
+	desc = sap.12.desc
+	is_triggered_only = yes
+	option = { name = sap.12.a }
+}
+
+country_event = {
+	id = sap.20
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { is_ai = no OR = { has_country_flag = sap_has_plan any_owned_colony = { has_planet_flag = sap_plan_active } } }
+	immediate = {
+		set_country_flag = sap_has_plan remove_country_flag = sap_rare_committed
+		every_owned_colony = {
+			limit = { has_planet_flag = sap_plan_active }
+			sap_planet_tick = yes
+		}
+		remove_country_flag = sap_rare_committed
+		if = {
+			limit = {
+				NOT = {
+					any_owned_colony = { has_planet_flag = sap_plan_active }
+				}
+			}
+			remove_country_flag = sap_has_plan
+		}
+	}
+}
+
+carrier_event = {
+	id = sap.23
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { exists = owner owner = { is_ai = no has_country_flag = sap_auto_colonies } }
+	immediate = {
+		colony = {
+			if = {
+				limit = {
+					uses_district_set = standard is_special_colony_type = no
+					owner = { is_wilderness_empire = no is_nomadic = no }
+					is_capital = no
+					NOT = { has_planet_flag = sap_plan_active }
+				}
+				sap_plan_auto_quiet = yes
+			}
+		}
+	}
+}
+
+carrier_event = {
+	id = sap.24
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { colony = { if = { limit = { has_planet_flag = sap_plan_active } sap_plan_reset = yes } } }
+}
+
+# Hidden technology hook: keeps the SAP fleet designs at the best tier.
+country_event = {
+	id = sap.22
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		is_wilderness_empire = no country_uses_bio_ships = no
+		NOT = { has_country_flag = sap_no_auto_design }
+	}
+	immediate = {
+		sap_auto_refresh_designs = yes
+	}
+}
+
+planet_event = {
+	id = sap.13
+	picture = GFX_evt_colony_settlement
+	title = sap.13.name
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.capital.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.capital.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.capital.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.capital.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.capital.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.capital.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.capital.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.capital.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.capital.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.capital.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.capital.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.capital.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.capital.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.capital.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 14 } }
+		text = sap.pg.capital.14
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 15 } }
+		text = sap.pg.capital.15
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 16 } }
+		text = sap.pg.capital.16
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 17 } }
+		text = sap.pg.capital.17
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 18 } }
+		text = sap.pg.capital.18
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 19 } }
+		text = sap.pg.capital.19
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 20 } }
+		text = sap.pg.capital.20
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 21 } }
+		text = sap.pg.capital.21
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = 22 } }
+		text = sap.pg.capital.22
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 1 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.capital.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.research.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.research.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.research.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.research.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.research.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.research.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.research.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.research.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.research.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.research.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.research.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.research.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.research.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.research.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 2 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.research.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.unity.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.unity.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.unity.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.unity.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.unity.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.unity.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.unity.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.unity.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.unity.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.unity.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.unity.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.unity.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 3 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.unity.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.foundry.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.foundry.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.foundry.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.foundry.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.foundry.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.foundry.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.foundry.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.foundry.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.foundry.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.foundry.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.foundry.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.foundry.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 4 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.foundry.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.factory.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.factory.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.factory.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.factory.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.factory.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.factory.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.factory.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.factory.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.factory.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.factory.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.factory.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.factory.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 5 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.factory.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.industry.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.industry.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.industry.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.industry.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.industry.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.industry.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.industry.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.industry.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.industry.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.industry.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.industry.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.industry.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.industry.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.industry.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 6 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.industry.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.energy.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.energy.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.energy.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.energy.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.energy.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.energy.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.energy.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.energy.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.energy.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.energy.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.energy.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.energy.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.energy.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.energy.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 14 } }
+		text = sap.pg.energy.14
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 15 } }
+		text = sap.pg.energy.15
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = 16 } }
+		text = sap.pg.energy.16
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 7 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.energy.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.mining.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.mining.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.mining.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.mining.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.mining.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.mining.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.mining.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.mining.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.mining.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.mining.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.mining.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.mining.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.mining.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.mining.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 14 } }
+		text = sap.pg.mining.14
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 15 } }
+		text = sap.pg.mining.15
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = 16 } }
+		text = sap.pg.mining.16
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 8 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.mining.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.farming.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.farming.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.farming.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.farming.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.farming.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.farming.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.farming.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.farming.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.farming.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.farming.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.farming.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.farming.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.farming.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 13 } }
+		text = sap.pg.farming.13
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 14 } }
+		text = sap.pg.farming.14
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 15 } }
+		text = sap.pg.farming.15
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = 16 } }
+		text = sap.pg.farming.16
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 9 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.farming.done
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 0 } }
+		text = sap.pg.fortress.0
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 1 } }
+		text = sap.pg.fortress.1
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 2 } }
+		text = sap.pg.fortress.2
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 3 } }
+		text = sap.pg.fortress.3
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 4 } }
+		text = sap.pg.fortress.4
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 5 } }
+		text = sap.pg.fortress.5
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 6 } }
+		text = sap.pg.fortress.6
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 7 } }
+		text = sap.pg.fortress.7
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 8 } }
+		text = sap.pg.fortress.8
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 9 } }
+		text = sap.pg.fortress.9
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 10 } }
+		text = sap.pg.fortress.10
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 11 } }
+		text = sap.pg.fortress.11
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = 12 } }
+		text = sap.pg.fortress.12
+	}
+	desc = {
+		trigger = { check_variable = { which = sap_plan value = 10 } check_variable = { which = sap_stage value = -1 } }
+		text = sap.pg.fortress.done
+	}
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 1 } } text = sap.reason.1 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 2 } } text = sap.reason.2 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 3 } } text = sap.reason.3 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 4 } } text = sap.reason.4 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 5 } } text = sap.reason.5 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 6 } } text = sap.reason.6 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 7 } } text = sap.reason.7 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 8 } } text = sap.reason.8 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 9 } } text = sap.reason.9 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 10 } } text = sap.reason.10 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 11 } } text = sap.reason.11 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 12 } } text = sap.reason.12 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 13 } } text = sap.reason.13 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 14 } } text = sap.reason.14 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 15 } } text = sap.reason.15 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 16 } } text = sap.reason.16 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 17 } } text = sap.reason.17 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 18 } } text = sap.reason.18 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 19 } } text = sap.reason.19 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 20 } } text = sap.reason.20 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 21 } } text = sap.reason.21 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 22 } } text = sap.reason.22 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 23 } } text = sap.reason.23 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 24 } } text = sap.reason.24 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 25 } } text = sap.reason.25 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 26 } } text = sap.reason.26 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 27 } } text = sap.reason.27 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 28 } } text = sap.reason.28 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 29 } } text = sap.reason.29 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 30 } } text = sap.reason.30 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 31 } } text = sap.reason.31 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 32 } } text = sap.reason.32 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 33 } } text = sap.reason.33 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 34 } } text = sap.reason.34 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 35 } } text = sap.reason.35 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 36 } } text = sap.reason.36 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 37 } } text = sap.reason.37 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 38 } } text = sap.reason.38 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 39 } } text = sap.reason.39 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 40 } } text = sap.reason.40 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 41 } } text = sap.reason.41 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 42 } } text = sap.reason.42 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 43 } } text = sap.reason.43 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 44 } } text = sap.reason.44 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 45 } } text = sap.reason.45 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 46 } } text = sap.reason.46 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 47 } } text = sap.reason.47 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 48 } } text = sap.reason.48 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 49 } } text = sap.reason.49 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 50 } } text = sap.reason.50 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 51 } } text = sap.reason.51 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 52 } } text = sap.reason.52 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 53 } } text = sap.reason.53 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 54 } } text = sap.reason.54 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 55 } } text = sap.reason.55 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 56 } } text = sap.reason.56 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 57 } } text = sap.reason.57 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 58 } } text = sap.reason.58 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 59 } } text = sap.reason.59 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 60 } } text = sap.reason.60 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 61 } } text = sap.reason.61 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 62 } } text = sap.reason.62 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 63 } } text = sap.reason.63 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 64 } } text = sap.reason.64 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 65 } } text = sap.reason.65 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 66 } } text = sap.reason.66 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 67 } } text = sap.reason.67 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 68 } } text = sap.reason.68 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 69 } } text = sap.reason.69 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 70 } } text = sap.reason.70 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 71 } } text = sap.reason.71 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 72 } } text = sap.reason.72 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 73 } } text = sap.reason.73 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 74 } } text = sap.reason.74 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 75 } } text = sap.reason.75 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 76 } } text = sap.reason.76 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 77 } } text = sap.reason.77 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 78 } } text = sap.reason.78 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 79 } } text = sap.reason.79 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 80 } } text = sap.reason.80 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 81 } } text = sap.reason.81 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 82 } } text = sap.reason.82 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 83 } } text = sap.reason.83 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 84 } } text = sap.reason.84 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 85 } } text = sap.reason.85 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 86 } } text = sap.reason.86 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 87 } } text = sap.reason.87 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 88 } } text = sap.reason.88 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 89 } } text = sap.reason.89 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 90 } } text = sap.reason.90 }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_failure value = 1 } } text = sap.13.failed }
+	desc = { trigger = { has_planet_flag = sap_plan_paused } text = sap.13.paused }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_wait value >= 1 } } text = sap.13.waiting }
+	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_wait value = 0 } check_variable = { which = sap_reason value = 0 } check_variable = { which = sap_failure value = 0 } } text = sap.13.working }
+	is_triggered_only = yes
+	option = { name = sap.13.a }
+}
+
+country_event = {
+	id = sap.31
+	picture = GFX_evt_star_chart
+	title = sap.31.name
+	desc = { trigger = { has_country_flag = sap_no_auto_design } text = sap.31.desc.off }
+	desc = { trigger = { NOT = { has_country_flag = sap_no_auto_design } } text = sap.31.desc.on }
+	is_triggered_only = yes
+	option = { name = sap.31.a }
+}
+
+# Fleet composition advisor (triggered by decision_sap_fleet_advice)
+country_event = {
+	id = sap.30
+	picture = GFX_evt_star_chart
+	title = sap.30.name
+	desc = sap.30.desc
+	desc = {
+		trigger = { NOT = { has_technology = tech_cruisers } }
+		text = sap.30.desc.early
+	}
+	desc = {
+		trigger = {
+			has_technology = tech_cruisers
+			NOT = { has_technology = tech_battleships }
+		}
+		text = sap.30.desc.mid
+	}
+	desc = {
+		trigger = {
+			has_technology = tech_battleships
+			NOT = { has_technology = tech_titans }
+		}
+		text = sap.30.desc.late
+	}
+	desc = {
+		trigger = { has_technology = tech_titans }
+		text = sap.30.desc.end
+	}
+	desc = {
+		trigger = { OR = { has_technology = tech_arc_emitter_2 has_technology = tech_zero_point_power } }
+		text = sap.30.desc.crisis
+	}
+	is_triggered_only = yes
+	option = {
+		name = sap.30.a
+	}
+}

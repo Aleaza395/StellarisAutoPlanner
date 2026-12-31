@@ -1,0 +1,614 @@
+{
+  "vanilla": "4.6.2",
+  "designs": {
+    "corvette_missile": {
+      "1": {
+        "name": "SAP_CORVETTE_MISSILE_T1",
+        "tech_count": 9,
+        "techs": [
+          "tech_combat_computers_1",
+          "tech_corvettes",
+          "tech_fission_power",
+          "tech_hyper_drive_1",
+          "tech_missiles_1",
+          "tech_reactor_boosters_1",
+          "tech_shields_1",
+          "tech_ship_armor_1",
+          "tech_thrusters_1"
+        ],
+        "power": 25.0,
+        "reactor_cap": 75.0
+      },
+      "2": {
+        "name": "SAP_CORVETTE_MISSILE_T2",
+        "tech_count": 10,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_cold_fusion_power",
+          "tech_combat_computers_2",
+          "tech_corvettes",
+          "tech_hyper_drive_2",
+          "tech_missiles_3",
+          "tech_sensors_3",
+          "tech_shields_3",
+          "tech_ship_armor_3",
+          "tech_thrusters_3"
+        ],
+        "power": 30.0,
+        "reactor_cap": 130.0
+      },
+      "3": {
+        "name": "SAP_CORVETTE_MISSILE_T3",
+        "tech_count": 9,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_3",
+          "tech_corvettes",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 120.0,
+        "reactor_cap": 220.0
+      },
+      "3_gestalt": {
+        "name": "SAP_CORVETTE_MISSILE_T3_GESTALT",
+        "tech_count": 9,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_autonomous",
+          "tech_corvettes",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 120.0,
+        "reactor_cap": 220.0
+      }
+    },
+    "frigate_stealth": {
+      "2": {
+        "name": "SAP_FRIGATE_STEALTH_T2",
+        "tech_count": 11,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_auxiliary_fire_control",
+          "tech_cloaking_2",
+          "tech_combat_computers_2",
+          "tech_crystal_armor_1",
+          "tech_hyper_drive_2",
+          "tech_missiles_3",
+          "tech_sensors_3",
+          "tech_thrusters_4",
+          "tech_torpedoes_1",
+          "tech_torpedoes_2"
+        ],
+        "power": 65.0,
+        "reactor_cap": 170.0
+      },
+      "3": {
+        "name": "SAP_FRIGATE_STEALTH_T3",
+        "tech_count": 11,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_cloaking_3",
+          "tech_combat_computers_3",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_torpedoes_1",
+          "tech_torpedoes_3",
+          "tech_zero_point_power"
+        ],
+        "power": 85.0,
+        "reactor_cap": 220.0
+      },
+      "3_gestalt": {
+        "name": "SAP_FRIGATE_STEALTH_T3_GESTALT",
+        "tech_count": 11,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_cloaking_3",
+          "tech_combat_computers_autonomous",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_torpedoes_1",
+          "tech_torpedoes_3",
+          "tech_zero_point_power"
+        ],
+        "power": 85.0,
+        "reactor_cap": 220.0
+      }
+    },
+    "cruiser_carrier": {
+      "1": {
+        "name": "SAP_CRUISER_CARRIER_T1",
+        "tech_count": 14,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_cold_fusion_power",
+          "tech_combat_computers_2",
+          "tech_cruisers",
+          "tech_hyper_drive_2",
+          "tech_kinetic_artillery_1",
+          "tech_pd_tracking_1",
+          "tech_reactor_boosters_1",
+          "tech_sensors_3",
+          "tech_shields_2",
+          "tech_ship_armor_2",
+          "tech_strike_craft_1",
+          "tech_swarmer_missiles_1",
+          "tech_thrusters_3"
+        ],
+        "power": 151.0,
+        "reactor_cap": 480.0
+      },
+      "2": {
+        "name": "SAP_CRUISER_CARRIER_T2",
+        "tech_count": 14,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_2",
+          "tech_cruisers",
+          "tech_hyper_drive_2",
+          "tech_kinetic_artillery_2",
+          "tech_pd_tracking_2",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_3",
+          "tech_shields_4",
+          "tech_ship_armor_4",
+          "tech_strike_craft_2",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4"
+        ],
+        "power": 130.0,
+        "reactor_cap": 620.0
+      },
+      "3": {
+        "name": "SAP_CRUISER_CARRIER_T3",
+        "tech_count": 13,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_3",
+          "tech_cruisers",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_kinetic_artillery_2",
+          "tech_pd_tracking_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_strike_craft_3",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 556.0,
+        "reactor_cap": 800.0
+      },
+      "3_gestalt": {
+        "name": "SAP_CRUISER_CARRIER_T3_GESTALT",
+        "tech_count": 13,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_autonomous",
+          "tech_cruisers",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_kinetic_artillery_2",
+          "tech_pd_tracking_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_strike_craft_3",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 556.0,
+        "reactor_cap": 800.0
+      }
+    },
+    "cruiser_torpedo": {
+      "2": {
+        "name": "SAP_CRUISER_TORPEDO_T2",
+        "tech_count": 15,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_2",
+          "tech_cruisers",
+          "tech_energy_torpedoes_1",
+          "tech_hyper_drive_2",
+          "tech_missiles_3",
+          "tech_pd_tracking_2",
+          "tech_reactor_boosters_2",
+          "tech_sensors_3",
+          "tech_shield_rechargers_1",
+          "tech_shields_4",
+          "tech_ship_armor_4",
+          "tech_strike_craft_2",
+          "tech_thrusters_4"
+        ],
+        "power": 120.0,
+        "reactor_cap": 620.0
+      },
+      "3": {
+        "name": "SAP_CRUISER_TORPEDO_T3",
+        "tech_count": 14,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_3",
+          "tech_cruisers",
+          "tech_crystal_armor_2",
+          "tech_energy_torpedoes_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_pd_tracking_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_shield_rechargers_1",
+          "tech_strike_craft_3",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 536.0,
+        "reactor_cap": 800.0
+      },
+      "3_gestalt": {
+        "name": "SAP_CRUISER_TORPEDO_T3_GESTALT",
+        "tech_count": 14,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_autonomous",
+          "tech_cruisers",
+          "tech_crystal_armor_2",
+          "tech_energy_torpedoes_2",
+          "tech_hyper_drive_3",
+          "tech_missiles_5",
+          "tech_pd_tracking_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_shield_rechargers_1",
+          "tech_strike_craft_3",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 536.0,
+        "reactor_cap": 800.0
+      }
+    },
+    "battleship_arc": {
+      "2": {
+        "name": "SAP_BATTLESHIP_ARC_T2",
+        "tech_count": 14,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_arc_emitter_1",
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_2",
+          "tech_hyper_drive_2",
+          "tech_lasers_4",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_3",
+          "tech_shields_4",
+          "tech_ship_armor_4",
+          "tech_strike_craft_2",
+          "tech_swarmer_missiles_1",
+          "tech_thrusters_4"
+        ],
+        "power": 520.0,
+        "reactor_cap": 1250.0
+      },
+      "3": {
+        "name": "SAP_BATTLESHIP_ARC_T3",
+        "tech_count": 13,
+        "techs": [
+          "tech_arc_emitter_2",
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_3",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_lasers_5",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_strike_craft_3",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 1206.0,
+        "reactor_cap": 1550.0
+      },
+      "3_gestalt": {
+        "name": "SAP_BATTLESHIP_ARC_T3_GESTALT",
+        "tech_count": 13,
+        "techs": [
+          "tech_arc_emitter_2",
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_autonomous",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_lasers_5",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_strike_craft_3",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 1206.0,
+        "reactor_cap": 1550.0
+      }
+    },
+    "battleship_ke": {
+      "2": {
+        "name": "SAP_BATTLESHIP_KE_T2",
+        "tech_count": 15,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_2",
+          "tech_hyper_drive_2",
+          "tech_kinetic_artillery_1",
+          "tech_lasers_4",
+          "tech_mass_accelerator_1",
+          "tech_plasma_2",
+          "tech_sensors_3",
+          "tech_shield_hardeners_1",
+          "tech_shields_4",
+          "tech_ship_armor_4",
+          "tech_swarmer_missiles_1",
+          "tech_thrusters_4"
+        ],
+        "power": 420.0,
+        "reactor_cap": 1250.0
+      },
+      "3": {
+        "name": "SAP_BATTLESHIP_KE_T3",
+        "tech_count": 15,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_3",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_kinetic_artillery_2",
+          "tech_lasers_5",
+          "tech_mass_accelerator_2",
+          "tech_plasma_3",
+          "tech_sensors_4",
+          "tech_shield_hardeners_2",
+          "tech_shields_5",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 530.0,
+        "reactor_cap": 1550.0
+      },
+      "3_gestalt": {
+        "name": "SAP_BATTLESHIP_KE_T3_GESTALT",
+        "tech_count": 15,
+        "techs": [
+          "tech_auxiliary_fire_control",
+          "tech_battleships",
+          "tech_combat_computers_autonomous",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_kinetic_artillery_2",
+          "tech_lasers_5",
+          "tech_mass_accelerator_2",
+          "tech_plasma_3",
+          "tech_sensors_4",
+          "tech_shield_hardeners_2",
+          "tech_shields_5",
+          "tech_swarmer_missiles_2",
+          "tech_thrusters_4",
+          "tech_zero_point_power"
+        ],
+        "power": 530.0,
+        "reactor_cap": 1550.0
+      }
+    },
+    "titan_shield": {
+      "2": {
+        "name": "SAP_TITAN_SHIELD_T2",
+        "tech_count": 11,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_combat_computers_2",
+          "tech_hyper_drive_2",
+          "tech_mass_drivers_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_3",
+          "tech_shield_hardeners_1",
+          "tech_shield_rechargers_1",
+          "tech_shields_4",
+          "tech_thrusters_4",
+          "tech_titans"
+        ],
+        "power": 330.0,
+        "reactor_cap": 2500.0
+      },
+      "3": {
+        "name": "SAP_TITAN_SHIELD_T3",
+        "tech_count": 11,
+        "techs": [
+          "tech_combat_computers_3",
+          "tech_hyper_drive_3",
+          "tech_mass_drivers_1",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_shield_hardeners_2",
+          "tech_shield_rechargers_1",
+          "tech_shields_5",
+          "tech_thrusters_4",
+          "tech_titans",
+          "tech_zero_point_power"
+        ],
+        "power": 520.0,
+        "reactor_cap": 3200.0
+      },
+      "3_gestalt": {
+        "name": "SAP_TITAN_SHIELD_T3_GESTALT",
+        "tech_count": 11,
+        "techs": [
+          "tech_combat_computers_autonomous",
+          "tech_hyper_drive_3",
+          "tech_mass_drivers_1",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_shield_hardeners_2",
+          "tech_shield_rechargers_1",
+          "tech_shields_5",
+          "tech_thrusters_4",
+          "tech_titans",
+          "tech_zero_point_power"
+        ],
+        "power": 520.0,
+        "reactor_cap": 3200.0
+      }
+    },
+    "titan_crystal": {
+      "2": {
+        "name": "SAP_TITAN_CRYSTAL_T2",
+        "tech_count": 11,
+        "techs": [
+          "tech_antimatter_power",
+          "tech_armor_hardeners_1",
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_2",
+          "tech_crystal_armor_1",
+          "tech_hyper_drive_2",
+          "tech_mass_drivers_3",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_3",
+          "tech_thrusters_4",
+          "tech_titans"
+        ],
+        "power": 2020.0,
+        "reactor_cap": 2500.0
+      },
+      "3": {
+        "name": "SAP_TITAN_CRYSTAL_T3",
+        "tech_count": 11,
+        "techs": [
+          "tech_armor_hardeners_2",
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_3",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_mass_drivers_1",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_titans",
+          "tech_zero_point_power"
+        ],
+        "power": 2690.0,
+        "reactor_cap": 3200.0
+      },
+      "3_gestalt": {
+        "name": "SAP_TITAN_CRYSTAL_T3_GESTALT",
+        "tech_count": 11,
+        "techs": [
+          "tech_armor_hardeners_2",
+          "tech_auxiliary_fire_control",
+          "tech_combat_computers_autonomous",
+          "tech_crystal_armor_2",
+          "tech_hyper_drive_3",
+          "tech_mass_drivers_1",
+          "tech_regenerative_hull_tissue",
+          "tech_sensors_4",
+          "tech_thrusters_4",
+          "tech_titans",
+          "tech_zero_point_power"
+        ],
+        "power": 2690.0,
+        "reactor_cap": 3200.0
+      }
+    }
+  },
+  "design_warnings": [],
+  "plans": {
+    "capital": {
+      "steps": 24,
+      "main_rules": 23,
+      "maintenance_rules": 29
+    },
+    "research": {
+      "steps": 16,
+      "main_rules": 14,
+      "maintenance_rules": 11
+    },
+    "unity": {
+      "steps": 15,
+      "main_rules": 12,
+      "maintenance_rules": 1
+    },
+    "foundry": {
+      "steps": 13,
+      "main_rules": 12,
+      "maintenance_rules": 5
+    },
+    "factory": {
+      "steps": 13,
+      "main_rules": 12,
+      "maintenance_rules": 5
+    },
+    "industry": {
+      "steps": 16,
+      "main_rules": 14,
+      "maintenance_rules": 8
+    },
+    "energy": {
+      "steps": 19,
+      "main_rules": 17,
+      "maintenance_rules": 17
+    },
+    "mining": {
+      "steps": 19,
+      "main_rules": 17,
+      "maintenance_rules": 19
+    },
+    "farming": {
+      "steps": 19,
+      "main_rules": 17,
+      "maintenance_rules": 19
+    },
+    "fortress": {
+      "steps": 14,
+      "main_rules": 13,
+      "maintenance_rules": 0
+    }
+  },
+  "files_written": [
+    "mod\\StellarisAutoPlanner\\common\\decisions\\sap_fleet_decisions.txt",
+    "mod\\StellarisAutoPlanner\\common\\decisions\\sap_planet_decisions.txt",
+    "mod\\StellarisAutoPlanner\\common\\global_ship_designs\\sap_ship_designs.txt",
+    "mod\\StellarisAutoPlanner\\common\\on_actions\\sap_on_actions.txt",
+    "mod\\StellarisAutoPlanner\\common\\scripted_effects\\sap_fleet_effects.txt",
+    "mod\\StellarisAutoPlanner\\common\\scripted_effects\\sap_planet_helpers.txt",
+    "mod\\StellarisAutoPlanner\\common\\scripted_effects\\sap_planet_steps.txt",
+    "mod\\StellarisAutoPlanner\\common\\scripted_triggers\\sap_triggers.txt",
+    "mod\\StellarisAutoPlanner\\descriptor.mod",
+    "mod\\StellarisAutoPlanner\\events\\sap_events.txt",
+    "mod\\StellarisAutoPlanner\\localisation\\english\\sap_l_english.yml",
+    "mod\\StellarisAutoPlanner\\localisation\\simp_chinese\\sap_l_simp_chinese.yml"
+  ]
+}
