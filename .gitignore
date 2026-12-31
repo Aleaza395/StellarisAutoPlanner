@@ -1,0 +1,27 @@
+﻿# Track only the mod, build code and player-facing documents.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/mod/
+/mod/*
+!/mod/StellarisAutoPlanner.mod
+!/mod/StellarisAutoPlanner/
+/mod/StellarisAutoPlanner/**
+!/mod/StellarisAutoPlanner/**/
+!/mod/StellarisAutoPlanner/descriptor.mod
+!/mod/StellarisAutoPlanner/**/*.txt
+!/mod/StellarisAutoPlanner/**/*.yml
+!/tools/
+/tools/*
+!/tools/*.py
+!/docs/
+/docs/*
+!/docs/星球方案步骤表.md
+!/docs/舰船设计对照表.md
+!/dist/
+/dist/*
+!/dist/install_mod.ps1
+!/dist/uninstall_mod.ps1
+!/dist/build_report.json
+!/dist/validation_report.txt
