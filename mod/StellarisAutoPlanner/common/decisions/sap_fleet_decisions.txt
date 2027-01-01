@@ -213,7 +213,11 @@ decision_sap_fleet_advice = {
 	sound = event_administrative_work
 	potential = {
 		is_capital = yes
-		owner = { is_ai = no }
+		owner = {
+			is_ai = no
+			is_wilderness_empire = no
+			country_uses_bio_ships = no
+		}
 	}
 	allow = { always = yes }
 	effect = {
