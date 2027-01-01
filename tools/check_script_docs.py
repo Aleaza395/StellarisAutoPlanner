@@ -37,7 +37,8 @@ EXPECTED_EFFECTS = {
     "add_ship_design": "country",
     "remove_ship_design": "country",
     "set_auto_upgrade_components": "design",
-    "set_design_flag": "design",
+    "save_global_event_target_as": "design",
+    "clear_global_event_target": "all",
     "set_planet_flag": "planet",
     "remove_planet_flag": "planet",
     "set_variable": "planet",
@@ -80,7 +81,7 @@ EXPECTED_TRIGGERS = {
     "has_building": "planet",
     "has_designation": "planet",
     "uses_district_set": "planet",
-    "has_design_flag": "design",
+    "is_same_value": "design",
     "any_owned_design": "country",
     "is_ai": "country",
 }
@@ -95,7 +96,7 @@ VANILLA_SCRIPTED_TRIGGERS = [
     "has_foundry_designation", "has_generator_designation", "has_unity_designation",
     "has_industrial_designation", "has_farming_designation", "has_mining_designation",
     "has_research_designation", "has_factory_designation", "has_fortress_designation",
-    "leader_can_govern", "has_governor_subclass",
+    "leader_can_govern", "has_governor_subclass", "has_any_agriculture_zone",
 ]
 
 

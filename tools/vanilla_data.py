@@ -216,42 +216,83 @@ def _immediate_blocks(s: str):
     return out
 
 
+_ENTRY_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*")
+
+
+def _no_comments(text: str) -> str:
+    out = []
+    for line in text.splitlines():
+        in_q = False
+        cut = len(line)
+        for i, ch in enumerate(line):
+            if ch == '"' and (i == 0 or line[i - 1] != "\\"):
+                in_q = not in_q
+            elif ch == "#" and not in_q:
+                cut = i
+                break
+        out.append(line[:cut])
+    return "\n".join(out)
+
+
+def _flat_entries(inner: str):
+    """Yield top-level key/value pairs of a block body; nested blocks are skipped."""
+    i, n = 0, len(inner)
+    while i < n:
+        m = _ENTRY_RE.search(inner, i)
+        if not m:
+            return
+        key, j = m.group(1), m.end()
+        while j < n and inner[j].isspace():
+            j += 1
+        if j < n and inner[j] == "{":
+            _, i = parse_braced(inner, j)
+            continue
+        k = j
+        while k < n and not inner[k].isspace():
+            k += 1
+        yield key, inner[j:k]
+        i = k
+
+
+_RING_YES = re.compile(r"has_ringworld_output_boost\s*=\s*yes")
+
+
 def _parse_building_cost(resources_block: str, local: dict, global_vars: dict) -> dict:
+    """Parse the `resources` block of a building into a cost dict.
+
+    Two kinds of entries are conditional: `cost = { trigger = { ... } ... }`
+    blocks and the `nomadic_cost_switcher*` inline scripts (which carry a
+    TRIGGER parameter).  SAP only builds on standard (non-ringworld) colonies,
+    so the ringworld variant (`has_ringworld_output_boost = yes`) is skipped
+    and the default/normal branch is counted.
+    """
     cost: dict[str, float] = {}
-    rb = _immediate_blocks(resources_block)
+    rb = _immediate_blocks(_no_comments(resources_block))
     if not rb:
         return cost
     top = rb[0]
+
+    def add(key, token):
+        val = resolve_number(token, local, global_vars)
+        if val is not None and val > 0:
+            cost[key] = cost.get(key, 0.0) + val
+
     for cm in re.finditer(r"\bcost\s*=\s*\{", top):
         cblk, _ = parse_braced(top, cm.end() - 1)
-        # use only the immediate key = value pairs of this cost block
-        inner = cblk[1:-1]
-        # strip nested blocks (trigger/mult)
-        flat = []
-        i = 0
-        while i < len(inner):
-            if inner[i] == "{":
-                _, end = parse_braced(inner, i)
-                i = end
-            else:
-                flat.append(inner[i])
-                i += 1
-        for lm in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^\s{}]+)", "".join(flat)):
-            k, v = lm.group(1), lm.group(2)
+        if _RING_YES.search(cblk):
+            continue  # ringworld-only variant
+        for k, v in _flat_entries(cblk[1:-1]):
             if k in ("trigger", "mult", "value"):
                 continue
-            val = resolve_number(v, local, global_vars)
-            if val is not None and val > 0:
-                cost[k] = cost.get(k, 0.0) + val
+            add(k, v)
     for im in re.finditer(r"inline_script\s*=\s*\{", top):
         iblk, _ = parse_braced(top, im.end() - 1)
-        if "nomadic_cost_switcher" in iblk:
-            cm = re.search(r"\bCOST\s*=\s*(\S+)", iblk)
-            rm = re.search(r"\bREGULAR_RESOURCE\s*=\s*(\w+)", iblk)
-            if cm and rm:
-                val = resolve_number(cm.group(1), local, global_vars)
-                if val is not None and val > 0:
-                    cost[rm.group(1)] = cost.get(rm.group(1), 0.0) + val
+        if "nomadic_cost_switcher" not in iblk or _RING_YES.search(iblk):
+            continue
+        cm = re.search(r"\bCOST\s*=\s*(\S+)", iblk)
+        rm = re.search(r"\bREGULAR_RESOURCE\s*=\s*(\w+)", iblk)
+        if cm and rm:
+            add(rm.group(1), cm.group(1))
     return cost
 
 

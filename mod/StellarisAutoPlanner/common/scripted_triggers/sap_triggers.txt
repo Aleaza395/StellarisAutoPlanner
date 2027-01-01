@@ -1036,8 +1036,8 @@ sap_need_606579 = {
 	}
 }
 
-sap_need_288510 = {
-	has_exotic_gases_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+sap_need_466545 = {
+	has_exotic_gases_deposit = yes has_any_agriculture_zone = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
 }
 
 sap_need_250736 = {
@@ -1643,8 +1643,8 @@ sap_need_688062 = {
 	owner = { is_machine_empire = no } NOR = { has_modifier = resort_colony } NOT = { OR = { AND = { num_buildings = { type = building_food_processing_facility value >= 1 } } } }
 }
 
-sap_need_510841 = {
-	has_exotic_gases_deposit = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
+sap_need_40568 = {
+	has_exotic_gases_deposit = yes has_any_agriculture_zone = yes NOT = { OR = { AND = { num_buildings = { type = building_gas_extractors value >= 1 } } } }
 }
 
 sap_need_782006 = {

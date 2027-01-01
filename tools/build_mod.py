@@ -574,7 +574,7 @@ def main():
 
     # descriptors
     descriptor_lines = [
-        'version="2.1.2"',
+        'version="2.1.3"',
         "tags={",
         '\t"Gameplay"',
         '\t"Economy"',

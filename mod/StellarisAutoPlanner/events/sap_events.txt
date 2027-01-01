@@ -981,9 +981,6 @@ planet_event = {
 	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 85 } } text = sap.reason.85 }
 	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 86 } } text = sap.reason.86 }
 	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 87 } } text = sap.reason.87 }
-	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 88 } } text = sap.reason.88 }
-	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 89 } } text = sap.reason.89 }
-	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_reason value = 90 } } text = sap.reason.90 }
 	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_failure value = 1 } } text = sap.13.failed }
 	desc = { trigger = { has_planet_flag = sap_plan_paused } text = sap.13.paused }
 	desc = { trigger = { NOT = { has_planet_flag = sap_plan_paused } check_variable = { which = sap_wait value >= 1 } } text = sap.13.waiting }

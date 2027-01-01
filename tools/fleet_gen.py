@@ -222,22 +222,28 @@ def emit_fleet_effects(roles: dict) -> str:
         "############################################################",
         "",
     ]
+    # Design identity: 4.6.2 `set_design_flag` does not stay on the created
+    # design (the flag ends up as a global flag and matches every design), so
+    # the role is tracked with (a) a country variable holding the tier that
+    # was built and (b) a global event target saved from `last_created_design`
+    # right after the design is created.  The target is the only handle used
+    # for removal, so rebuilding never touches other designs.
     for role in ROLE_ORDER:
         if role not in roles:
             continue
         levels = sorted(roles[role]["levels"], reverse=True)
-        flag = f"sap_design_{role}"
-        lines.append(f"# Remove any previous SAP design for role: {role}")
+        tgt = f"sap_design_tgt_{role}"
+        lines.append(f"# Remove the design previously built for role: {role}")
         lines.append(f"sap_remove_design_{role} = {{")
-        # Repeat removal until no matching design remains. One iterator pass
-        # only saves one event target, so a single remove would leave duplicates.
-        lines.append("\twhile = {")
-        lines.append(f"\t\tlimit = {{ any_owned_design = {{ has_design_flag = {flag} }} }}")
-        lines.append("\t\tevery_owned_design = {")
-        lines.append(f"\t\t\tlimit = {{ has_design_flag = {flag} }}")
-        lines.append("\t\t\tsave_event_target_as = sap_design_remove_target")
+        lines.append("\tif = {")
+        lines.append(f"\t\tlimit = {{ exists = event_target:{tgt} }}")
+        lines.append("\t\tif = {")
+        lines.append(
+            f"\t\t\tlimit = {{ any_owned_design = {{ is_same_value = event_target:{tgt} }} }}"
+        )
+        lines.append(f"\t\t\tremove_ship_design = event_target:{tgt}")
         lines.append("\t\t}")
-        lines.append("\t\tremove_ship_design = event_target:sap_design_remove_target")
+        lines.append(f"\t\tclear_global_event_target = {tgt}")
         lines.append("\t}")
         lines.append("}")
         lines.append("")
@@ -246,15 +252,16 @@ def emit_fleet_effects(roles: dict) -> str:
             lines.append(f"sap_add_design_{role}_t{level} = {{")
             lines.append(f'\tcreate_ship_design = {{ design = "{d["name"]}" }}')
             lines.append("\tlast_created_design = {")
-            lines.append(f"\t\tset_design_flag = {flag}")
-            lines.append(f"\t\tset_design_flag = sap_tier_{min(level, 3)}")
-            lines.append(f"\t\tset_design_flag = sap_v21_variant_{level}")
             lines.append("\t\tset_auto_upgrade_components = yes")
             lines.append("\t}")
             lines.append("\tadd_ship_design = last_created_design")
+            lines.append("\tlast_created_design = {")
+            lines.append(f"\t\tsave_global_event_target_as = {tgt}")
+            lines.append("\t}")
+            lines.append(f"\tset_variable = {{ which = sap_design_level_{role} value = {level} }}")
             lines.append("}")
             lines.append("")
-        lines.append(f"# Refresh the best tier currently unlocked by technology")
+        lines.append("# Refresh the best tier currently unlocked by technology")
         lines.append(f"sap_build_design_{role} = {{")
         first = True
         for level in levels:
@@ -274,22 +281,28 @@ def emit_fleet_effects(roles: dict) -> str:
             lines.append(f"\tsap_build_design_{role} = yes")
     lines.append("}")
     lines.append("")
-    # auto-follow technology: only rebuild a role when its best available tier
-    # changed (or no design exists yet) - designs created at the current best
-    # tier carry a sap_tier_<N> flag so a repeat trigger is a no-op.
+    # Auto-follow technology: rebuild a role only when the best tier it can
+    # get differs from the tier recorded when its design was built, or when
+    # the recorded design target no longer points at an owned design.
     lines.append("sap_auto_refresh_designs = {")
     for role in ROLE_ORDER:
         if role not in roles:
             continue
         levels = sorted(roles[role]["levels"], reverse=True)
-        flag = f"sap_design_{role}"
+        tgt = f"sap_design_tgt_{role}"
         for i, level in enumerate(levels):
             kw = "if" if i == 0 else "else_if"
             lines.append(f"\t{kw} = {{")
             lines.append(f"\t\tlimit = {{ sap_design_{role}_t{level}_ok = yes }}")
             lines.append("\t\tif = {")
             lines.append(
-                f"\t\t\tlimit = {{ NOT = {{ any_owned_design = {{ has_design_flag = {flag} has_design_flag = sap_v21_variant_{level} }} }} }}"
+                f"\t\t\tlimit = {{ OR = {{ NOT = {{ check_variable = {{ which = sap_design_level_{role} value = {level} }} }} NOT = {{ exists = event_target:{tgt} }} }} }}"
+            )
+            lines.append(f"\t\t\t\tsap_build_design_{role} = yes")
+            lines.append("\t\t}")
+            lines.append("\t\telse_if = {")
+            lines.append(
+                f"\t\t\tlimit = {{ NOT = {{ any_owned_design = {{ is_same_value = event_target:{tgt} }} }} }}"
             )
             lines.append(f"\t\t\tsap_build_design_{role} = yes")
             lines.append("\t\t}")

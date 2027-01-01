@@ -17,3 +17,7 @@ on_colony_transfer = {
 on_colony_destroyed = {
 	events = { sap.24 }
 }
+
+on_colony_ownerless = {
+	events = { sap.24 }
+}

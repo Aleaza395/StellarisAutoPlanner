@@ -36,7 +36,7 @@ sap_stage_capital = {
 	else_if = { limit = { OR = { sap_need_225503 = yes } } set_variable = { which = sap_stage value = 19 } }
 	else_if = { limit = { OR = { sap_need_258985 = yes } } set_variable = { which = sap_stage value = 20 } }
 	else_if = { limit = { OR = { sap_need_606579 = yes } } set_variable = { which = sap_stage value = 21 } }
-	else_if = { limit = { OR = { sap_need_288510 = yes } } set_variable = { which = sap_stage value = 22 } }
+	else_if = { limit = { OR = { sap_need_466545 = yes } } set_variable = { which = sap_stage value = 22 } }
 	else = { set_variable = { which = sap_stage value = -1 } }
 }
 
@@ -94,7 +94,7 @@ sap_plan_capital = {
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_225503 = yes } sap_start_225503 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_258985 = yes } sap_start_258985 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_606579 = yes } sap_start_606579 = yes }
-	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_288510 = yes } sap_start_288510 = yes }
+	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_466545 = yes } sap_start_466545 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_250736 = yes } sap_start_250736 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_186473 = yes } sap_start_186473 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_519429 = yes } sap_start_519429 = yes }
@@ -499,7 +499,7 @@ sap_plan_energy = {
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_36275 = yes } sap_start_36275 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_579036 = yes } sap_start_579036 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_688062 = yes } sap_start_688062 = yes }
-	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_510841 = yes } sap_start_510841 = yes }
+	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_40568 = yes } sap_start_40568 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_255702 = yes } sap_start_255702 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_692763 = yes } sap_start_692763 = yes }
 }
@@ -569,7 +569,7 @@ sap_plan_mining = {
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_319582 = yes } sap_start_319582 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_468510 = yes } sap_start_468510 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_688062 = yes } sap_start_688062 = yes }
-	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_510841 = yes } sap_start_510841 = yes }
+	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_40568 = yes } sap_start_40568 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_608742 = yes } sap_start_608742 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_255702 = yes } sap_start_255702 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_692763 = yes } sap_start_692763 = yes }
@@ -587,7 +587,7 @@ sap_stage_farming = {
 	else_if = { limit = { OR = { sap_need_898202 = yes sap_need_613313 = yes } } set_variable = { which = sap_stage value = 8 } }
 	else_if = { limit = { OR = { sap_need_821176 = yes } } set_variable = { which = sap_stage value = 9 } }
 	else_if = { limit = { OR = { sap_need_258985 = yes } } set_variable = { which = sap_stage value = 10 } }
-	else_if = { limit = { OR = { sap_need_288510 = yes } } set_variable = { which = sap_stage value = 11 } }
+	else_if = { limit = { OR = { sap_need_466545 = yes } } set_variable = { which = sap_stage value = 11 } }
 	else_if = { limit = { OR = { sap_need_606579 = yes } } set_variable = { which = sap_stage value = 12 } }
 	else_if = { limit = { OR = { sap_need_407871 = yes } } set_variable = { which = sap_stage value = 13 } }
 	else_if = { limit = { OR = { sap_need_687506 = yes } } set_variable = { which = sap_stage value = 14 } }
@@ -619,7 +619,7 @@ sap_plan_farming = {
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_613313 = yes } sap_start_613313 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_821176 = yes } sap_start_821176 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_258985 = yes } sap_start_258985 = yes }
-	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_288510 = yes } sap_start_288510 = yes }
+	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_466545 = yes } sap_start_466545 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_606579 = yes } sap_start_606579 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_407871 = yes } sap_start_407871 = yes }
 	if = { limit = { check_variable = { which = sap_hold value = 0 } sap_need_687506 = yes } sap_start_687506 = yes }

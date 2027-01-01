@@ -164,6 +164,11 @@ def at_least(item, target):
 
 def building_gate(item):
     gates = [DEPOSITS.get(item)]
+    if item == "building_gas_extractors":
+        # Vanilla puts the extractor in the farming building set: it needs an
+        # agriculture zone slot.  Without this gate a machine colony (which
+        # never gets a farm zone) keeps this main goal unmet forever.
+        gates.append("has_any_agriculture_zone = yes")
     if item.startswith(("building_farming_", "building_food_")):
         gates.append(FOOD)
     if item.startswith("building_factory"):
@@ -623,7 +628,8 @@ def emit_steps():
 
 def emit_on_actions():
     hooks = {"on_monthly_pulse_country":(20, 21), "on_tech_increased":22,
-             "on_colonized":23, "on_colony_transfer":24, "on_colony_destroyed":24}
+             "on_colonized":23, "on_colony_transfer":24, "on_colony_destroyed":24,
+             "on_colony_ownerless":24}
     return "\n".join(
         emit(k, block("events", " ".join(f"sap.{n}" for n in (v if isinstance(v, tuple) else (v,)))))
         for k, v in hooks.items()

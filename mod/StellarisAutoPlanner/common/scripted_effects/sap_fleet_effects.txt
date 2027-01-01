@@ -2,60 +2,64 @@
 # Stellaris Auto Planner - fleet design creation           #
 ############################################################
 
-# Remove any previous SAP design for role: corvette_missile
+# Remove the design previously built for role: corvette_missile
 sap_remove_design_corvette_missile = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_corvette_missile } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_corvette_missile }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_corvette_missile }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_corvette_missile } }
+			remove_ship_design = event_target:sap_design_tgt_corvette_missile
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_corvette_missile
 	}
 }
 
 sap_add_design_corvette_missile_t1 = {
 	create_ship_design = { design = "SAP_CORVETTE_MISSILE_T1" }
 	last_created_design = {
-		set_design_flag = sap_design_corvette_missile
-		set_design_flag = sap_tier_1
-		set_design_flag = sap_v21_variant_1
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_corvette_missile
+	}
+	set_variable = { which = sap_design_level_corvette_missile value = 1 }
 }
 
 sap_add_design_corvette_missile_t2 = {
 	create_ship_design = { design = "SAP_CORVETTE_MISSILE_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_corvette_missile
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_corvette_missile
+	}
+	set_variable = { which = sap_design_level_corvette_missile value = 2 }
 }
 
 sap_add_design_corvette_missile_t3 = {
 	create_ship_design = { design = "SAP_CORVETTE_MISSILE_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_corvette_missile
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_corvette_missile
+	}
+	set_variable = { which = sap_design_level_corvette_missile value = 3 }
 }
 
 sap_add_design_corvette_missile_t4 = {
 	create_ship_design = { design = "SAP_CORVETTE_MISSILE_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_corvette_missile
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_corvette_missile
+	}
+	set_variable = { which = sap_design_level_corvette_missile value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -82,49 +86,52 @@ sap_build_design_corvette_missile = {
 	}
 }
 
-# Remove any previous SAP design for role: frigate_stealth
+# Remove the design previously built for role: frigate_stealth
 sap_remove_design_frigate_stealth = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_frigate_stealth } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_frigate_stealth }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_frigate_stealth }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_frigate_stealth } }
+			remove_ship_design = event_target:sap_design_tgt_frigate_stealth
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_frigate_stealth
 	}
 }
 
 sap_add_design_frigate_stealth_t2 = {
 	create_ship_design = { design = "SAP_FRIGATE_STEALTH_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_frigate_stealth
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_frigate_stealth
+	}
+	set_variable = { which = sap_design_level_frigate_stealth value = 2 }
 }
 
 sap_add_design_frigate_stealth_t3 = {
 	create_ship_design = { design = "SAP_FRIGATE_STEALTH_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_frigate_stealth
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_frigate_stealth
+	}
+	set_variable = { which = sap_design_level_frigate_stealth value = 3 }
 }
 
 sap_add_design_frigate_stealth_t4 = {
 	create_ship_design = { design = "SAP_FRIGATE_STEALTH_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_frigate_stealth
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_frigate_stealth
+	}
+	set_variable = { which = sap_design_level_frigate_stealth value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -146,60 +153,64 @@ sap_build_design_frigate_stealth = {
 	}
 }
 
-# Remove any previous SAP design for role: cruiser_carrier
+# Remove the design previously built for role: cruiser_carrier
 sap_remove_design_cruiser_carrier = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_cruiser_carrier }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_cruiser_carrier }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_carrier } }
+			remove_ship_design = event_target:sap_design_tgt_cruiser_carrier
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_cruiser_carrier
 	}
 }
 
 sap_add_design_cruiser_carrier_t1 = {
 	create_ship_design = { design = "SAP_CRUISER_CARRIER_T1" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_carrier
-		set_design_flag = sap_tier_1
-		set_design_flag = sap_v21_variant_1
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_carrier
+	}
+	set_variable = { which = sap_design_level_cruiser_carrier value = 1 }
 }
 
 sap_add_design_cruiser_carrier_t2 = {
 	create_ship_design = { design = "SAP_CRUISER_CARRIER_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_carrier
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_carrier
+	}
+	set_variable = { which = sap_design_level_cruiser_carrier value = 2 }
 }
 
 sap_add_design_cruiser_carrier_t3 = {
 	create_ship_design = { design = "SAP_CRUISER_CARRIER_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_carrier
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_carrier
+	}
+	set_variable = { which = sap_design_level_cruiser_carrier value = 3 }
 }
 
 sap_add_design_cruiser_carrier_t4 = {
 	create_ship_design = { design = "SAP_CRUISER_CARRIER_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_carrier
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_carrier
+	}
+	set_variable = { which = sap_design_level_cruiser_carrier value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -226,49 +237,52 @@ sap_build_design_cruiser_carrier = {
 	}
 }
 
-# Remove any previous SAP design for role: cruiser_torpedo
+# Remove the design previously built for role: cruiser_torpedo
 sap_remove_design_cruiser_torpedo = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_cruiser_torpedo } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_cruiser_torpedo }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_cruiser_torpedo }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_torpedo } }
+			remove_ship_design = event_target:sap_design_tgt_cruiser_torpedo
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_cruiser_torpedo
 	}
 }
 
 sap_add_design_cruiser_torpedo_t2 = {
 	create_ship_design = { design = "SAP_CRUISER_TORPEDO_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_torpedo
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_torpedo
+	}
+	set_variable = { which = sap_design_level_cruiser_torpedo value = 2 }
 }
 
 sap_add_design_cruiser_torpedo_t3 = {
 	create_ship_design = { design = "SAP_CRUISER_TORPEDO_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_torpedo
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_torpedo
+	}
+	set_variable = { which = sap_design_level_cruiser_torpedo value = 3 }
 }
 
 sap_add_design_cruiser_torpedo_t4 = {
 	create_ship_design = { design = "SAP_CRUISER_TORPEDO_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_cruiser_torpedo
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_cruiser_torpedo
+	}
+	set_variable = { which = sap_design_level_cruiser_torpedo value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -290,49 +304,52 @@ sap_build_design_cruiser_torpedo = {
 	}
 }
 
-# Remove any previous SAP design for role: battleship_arc
+# Remove the design previously built for role: battleship_arc
 sap_remove_design_battleship_arc = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_battleship_arc } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_battleship_arc }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_battleship_arc }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_arc } }
+			remove_ship_design = event_target:sap_design_tgt_battleship_arc
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_battleship_arc
 	}
 }
 
 sap_add_design_battleship_arc_t2 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_ARC_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_arc
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_arc
+	}
+	set_variable = { which = sap_design_level_battleship_arc value = 2 }
 }
 
 sap_add_design_battleship_arc_t3 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_ARC_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_arc
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_arc
+	}
+	set_variable = { which = sap_design_level_battleship_arc value = 3 }
 }
 
 sap_add_design_battleship_arc_t4 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_ARC_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_arc
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_arc
+	}
+	set_variable = { which = sap_design_level_battleship_arc value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -354,49 +371,52 @@ sap_build_design_battleship_arc = {
 	}
 }
 
-# Remove any previous SAP design for role: battleship_ke
+# Remove the design previously built for role: battleship_ke
 sap_remove_design_battleship_ke = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_battleship_ke } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_battleship_ke }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_battleship_ke }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_ke } }
+			remove_ship_design = event_target:sap_design_tgt_battleship_ke
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_battleship_ke
 	}
 }
 
 sap_add_design_battleship_ke_t2 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_KE_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_ke
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_ke
+	}
+	set_variable = { which = sap_design_level_battleship_ke value = 2 }
 }
 
 sap_add_design_battleship_ke_t3 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_KE_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_ke
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_ke
+	}
+	set_variable = { which = sap_design_level_battleship_ke value = 3 }
 }
 
 sap_add_design_battleship_ke_t4 = {
 	create_ship_design = { design = "SAP_BATTLESHIP_KE_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_battleship_ke
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_battleship_ke
+	}
+	set_variable = { which = sap_design_level_battleship_ke value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -418,49 +438,52 @@ sap_build_design_battleship_ke = {
 	}
 }
 
-# Remove any previous SAP design for role: titan_shield
+# Remove the design previously built for role: titan_shield
 sap_remove_design_titan_shield = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_titan_shield } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_titan_shield }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_titan_shield }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_shield } }
+			remove_ship_design = event_target:sap_design_tgt_titan_shield
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_titan_shield
 	}
 }
 
 sap_add_design_titan_shield_t2 = {
 	create_ship_design = { design = "SAP_TITAN_SHIELD_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_shield
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_shield
+	}
+	set_variable = { which = sap_design_level_titan_shield value = 2 }
 }
 
 sap_add_design_titan_shield_t3 = {
 	create_ship_design = { design = "SAP_TITAN_SHIELD_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_shield
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_shield
+	}
+	set_variable = { which = sap_design_level_titan_shield value = 3 }
 }
 
 sap_add_design_titan_shield_t4 = {
 	create_ship_design = { design = "SAP_TITAN_SHIELD_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_shield
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_shield
+	}
+	set_variable = { which = sap_design_level_titan_shield value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -482,49 +505,52 @@ sap_build_design_titan_shield = {
 	}
 }
 
-# Remove any previous SAP design for role: titan_crystal
+# Remove the design previously built for role: titan_crystal
 sap_remove_design_titan_crystal = {
-	while = {
-		limit = { any_owned_design = { has_design_flag = sap_design_titan_crystal } }
-		every_owned_design = {
-			limit = { has_design_flag = sap_design_titan_crystal }
-			save_event_target_as = sap_design_remove_target
+	if = {
+		limit = { exists = event_target:sap_design_tgt_titan_crystal }
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_crystal } }
+			remove_ship_design = event_target:sap_design_tgt_titan_crystal
 		}
-		remove_ship_design = event_target:sap_design_remove_target
+		clear_global_event_target = sap_design_tgt_titan_crystal
 	}
 }
 
 sap_add_design_titan_crystal_t2 = {
 	create_ship_design = { design = "SAP_TITAN_CRYSTAL_T2" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_crystal
-		set_design_flag = sap_tier_2
-		set_design_flag = sap_v21_variant_2
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_crystal
+	}
+	set_variable = { which = sap_design_level_titan_crystal value = 2 }
 }
 
 sap_add_design_titan_crystal_t3 = {
 	create_ship_design = { design = "SAP_TITAN_CRYSTAL_T3" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_crystal
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_3
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_crystal
+	}
+	set_variable = { which = sap_design_level_titan_crystal value = 3 }
 }
 
 sap_add_design_titan_crystal_t4 = {
 	create_ship_design = { design = "SAP_TITAN_CRYSTAL_T3_GESTALT" }
 	last_created_design = {
-		set_design_flag = sap_design_titan_crystal
-		set_design_flag = sap_tier_3
-		set_design_flag = sap_v21_variant_4
 		set_auto_upgrade_components = yes
 	}
 	add_ship_design = last_created_design
+	last_created_design = {
+		save_global_event_target_as = sap_design_tgt_titan_crystal
+	}
+	set_variable = { which = sap_design_level_titan_crystal value = 4 }
 }
 
 # Refresh the best tier currently unlocked by technology
@@ -561,182 +587,286 @@ sap_auto_refresh_designs = {
 	if = {
 		limit = { sap_design_corvette_missile_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_corvette_missile has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_corvette_missile value = 4 } } NOT = { exists = event_target:sap_design_tgt_corvette_missile } } }
+				sap_build_design_corvette_missile = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_corvette_missile } } }
 			sap_build_design_corvette_missile = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_corvette_missile_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_corvette_missile has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_corvette_missile value = 3 } } NOT = { exists = event_target:sap_design_tgt_corvette_missile } } }
+				sap_build_design_corvette_missile = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_corvette_missile } } }
 			sap_build_design_corvette_missile = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_corvette_missile_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_corvette_missile has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_corvette_missile value = 2 } } NOT = { exists = event_target:sap_design_tgt_corvette_missile } } }
+				sap_build_design_corvette_missile = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_corvette_missile } } }
 			sap_build_design_corvette_missile = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_corvette_missile_t1_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_corvette_missile has_design_flag = sap_v21_variant_1 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_corvette_missile value = 1 } } NOT = { exists = event_target:sap_design_tgt_corvette_missile } } }
+				sap_build_design_corvette_missile = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_corvette_missile } } }
 			sap_build_design_corvette_missile = yes
 		}
 	}
 	if = {
 		limit = { sap_design_frigate_stealth_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_frigate_stealth has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_frigate_stealth value = 4 } } NOT = { exists = event_target:sap_design_tgt_frigate_stealth } } }
+				sap_build_design_frigate_stealth = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_frigate_stealth } } }
 			sap_build_design_frigate_stealth = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_frigate_stealth_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_frigate_stealth has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_frigate_stealth value = 3 } } NOT = { exists = event_target:sap_design_tgt_frigate_stealth } } }
+				sap_build_design_frigate_stealth = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_frigate_stealth } } }
 			sap_build_design_frigate_stealth = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_frigate_stealth_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_frigate_stealth has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_frigate_stealth value = 2 } } NOT = { exists = event_target:sap_design_tgt_frigate_stealth } } }
+				sap_build_design_frigate_stealth = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_frigate_stealth } } }
 			sap_build_design_frigate_stealth = yes
 		}
 	}
 	if = {
 		limit = { sap_design_cruiser_carrier_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_carrier value = 4 } } NOT = { exists = event_target:sap_design_tgt_cruiser_carrier } } }
+				sap_build_design_cruiser_carrier = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_carrier } } }
 			sap_build_design_cruiser_carrier = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_cruiser_carrier_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_carrier value = 3 } } NOT = { exists = event_target:sap_design_tgt_cruiser_carrier } } }
+				sap_build_design_cruiser_carrier = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_carrier } } }
 			sap_build_design_cruiser_carrier = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_cruiser_carrier_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_carrier value = 2 } } NOT = { exists = event_target:sap_design_tgt_cruiser_carrier } } }
+				sap_build_design_cruiser_carrier = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_carrier } } }
 			sap_build_design_cruiser_carrier = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_cruiser_carrier_t1_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_carrier has_design_flag = sap_v21_variant_1 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_carrier value = 1 } } NOT = { exists = event_target:sap_design_tgt_cruiser_carrier } } }
+				sap_build_design_cruiser_carrier = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_carrier } } }
 			sap_build_design_cruiser_carrier = yes
 		}
 	}
 	if = {
 		limit = { sap_design_cruiser_torpedo_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_torpedo has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_torpedo value = 4 } } NOT = { exists = event_target:sap_design_tgt_cruiser_torpedo } } }
+				sap_build_design_cruiser_torpedo = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_torpedo } } }
 			sap_build_design_cruiser_torpedo = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_cruiser_torpedo_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_torpedo has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_torpedo value = 3 } } NOT = { exists = event_target:sap_design_tgt_cruiser_torpedo } } }
+				sap_build_design_cruiser_torpedo = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_torpedo } } }
 			sap_build_design_cruiser_torpedo = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_cruiser_torpedo_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_cruiser_torpedo has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_cruiser_torpedo value = 2 } } NOT = { exists = event_target:sap_design_tgt_cruiser_torpedo } } }
+				sap_build_design_cruiser_torpedo = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_cruiser_torpedo } } }
 			sap_build_design_cruiser_torpedo = yes
 		}
 	}
 	if = {
 		limit = { sap_design_battleship_arc_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_arc has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_arc value = 4 } } NOT = { exists = event_target:sap_design_tgt_battleship_arc } } }
+				sap_build_design_battleship_arc = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_arc } } }
 			sap_build_design_battleship_arc = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_battleship_arc_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_arc has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_arc value = 3 } } NOT = { exists = event_target:sap_design_tgt_battleship_arc } } }
+				sap_build_design_battleship_arc = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_arc } } }
 			sap_build_design_battleship_arc = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_battleship_arc_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_arc has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_arc value = 2 } } NOT = { exists = event_target:sap_design_tgt_battleship_arc } } }
+				sap_build_design_battleship_arc = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_arc } } }
 			sap_build_design_battleship_arc = yes
 		}
 	}
 	if = {
 		limit = { sap_design_battleship_ke_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_ke has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_ke value = 4 } } NOT = { exists = event_target:sap_design_tgt_battleship_ke } } }
+				sap_build_design_battleship_ke = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_ke } } }
 			sap_build_design_battleship_ke = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_battleship_ke_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_ke has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_ke value = 3 } } NOT = { exists = event_target:sap_design_tgt_battleship_ke } } }
+				sap_build_design_battleship_ke = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_ke } } }
 			sap_build_design_battleship_ke = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_battleship_ke_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_battleship_ke has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_battleship_ke value = 2 } } NOT = { exists = event_target:sap_design_tgt_battleship_ke } } }
+				sap_build_design_battleship_ke = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_battleship_ke } } }
 			sap_build_design_battleship_ke = yes
 		}
 	}
 	if = {
 		limit = { sap_design_titan_shield_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_shield has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_shield value = 4 } } NOT = { exists = event_target:sap_design_tgt_titan_shield } } }
+				sap_build_design_titan_shield = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_shield } } }
 			sap_build_design_titan_shield = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_titan_shield_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_shield has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_shield value = 3 } } NOT = { exists = event_target:sap_design_tgt_titan_shield } } }
+				sap_build_design_titan_shield = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_shield } } }
 			sap_build_design_titan_shield = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_titan_shield_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_shield has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_shield value = 2 } } NOT = { exists = event_target:sap_design_tgt_titan_shield } } }
+				sap_build_design_titan_shield = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_shield } } }
 			sap_build_design_titan_shield = yes
 		}
 	}
 	if = {
 		limit = { sap_design_titan_crystal_t4_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_crystal has_design_flag = sap_v21_variant_4 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_crystal value = 4 } } NOT = { exists = event_target:sap_design_tgt_titan_crystal } } }
+				sap_build_design_titan_crystal = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_crystal } } }
 			sap_build_design_titan_crystal = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_titan_crystal_t3_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_crystal has_design_flag = sap_v21_variant_3 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_crystal value = 3 } } NOT = { exists = event_target:sap_design_tgt_titan_crystal } } }
+				sap_build_design_titan_crystal = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_crystal } } }
 			sap_build_design_titan_crystal = yes
 		}
 	}
 	else_if = {
 		limit = { sap_design_titan_crystal_t2_ok = yes }
 		if = {
-			limit = { NOT = { any_owned_design = { has_design_flag = sap_design_titan_crystal has_design_flag = sap_v21_variant_2 } } }
+			limit = { OR = { NOT = { check_variable = { which = sap_design_level_titan_crystal value = 2 } } NOT = { exists = event_target:sap_design_tgt_titan_crystal } } }
+				sap_build_design_titan_crystal = yes
+		}
+		else_if = {
+			limit = { NOT = { any_owned_design = { is_same_value = event_target:sap_design_tgt_titan_crystal } } }
 			sap_build_design_titan_crystal = yes
 		}
 	}

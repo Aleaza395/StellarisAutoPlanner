@@ -255,6 +255,11 @@ class Regression(unittest.TestCase):
             cond = SCRIPTS[f"sap_need_{j.code}"]
             self.assertFalse(self.c.test(cond))
             self.c.facts[gate.split()[0]] = "yes"
+            if item == "building_gas_extractors":
+                # vanilla puts it in the farming building set: an agriculture
+                # zone slot is also required
+                self.assertFalse(self.c.test(cond))
+                self.c.facts["has_any_agriculture_zone"] = "yes"
             self.assertTrue(self.c.test(cond))
         gov = str(SCRIPTS["sap_try_assign_governor"])
         self.assertEqual(gov.count("is_idle"),gov.count("official"))
@@ -264,6 +269,10 @@ class Regression(unittest.TestCase):
         c = Colony()
         c.facts.update({"is_machine_empire": "yes", "has_exotic_gases_deposit": "yes"})
         j = next(pg.jobs(("optional", "building_gas_extractors")))
+        # A machine colony never gets an agriculture zone; the goal must not
+        # stay applicable forever (stage 22 / sap.11 never fires otherwise).
+        self.assertFalse(c.test(SCRIPTS[f"sap_need_{j.code}"]))
+        c.facts["has_any_agriculture_zone"] = "yes"
         self.assertTrue(c.test(SCRIPTS[f"sap_need_{j.code}"]))
 
     def test_make_spiritualist_uses_temple_for_basic_unity(self):
@@ -287,8 +296,16 @@ class Regression(unittest.TestCase):
     def test_fleet_sync_and_cleanup_wiring(self):
         actions = read("common/on_actions/sap_on_actions.txt")
         self.assertIn("events = { sap.20 sap.21 }", actions)
+        self.assertIn("on_colony_ownerless", actions)
         fleet = read("common/scripted_effects/sap_fleet_effects.txt")
-        self.assertGreaterEqual(fleet.count("while = {"), len(ROLE_ORDER))
+        # 4.6.2 set_design_flag is global and matches every design; the mod
+        # must not use it for role cleanup.  Roles are tracked by a global
+        # event target (design) + a country variable holding the built tier.
+        self.assertNotIn("set_design_flag", fleet)
+        self.assertNotIn("has_design_flag", fleet)
+        self.assertEqual(fleet.count("save_global_event_target_as"), 26)
+        self.assertEqual(fleet.count("clear_global_event_target"), len(ROLE_ORDER))
+        self.assertIn("sap_design_level_", fleet)
 
     def test_zone_conflict(self):
         c = self.c

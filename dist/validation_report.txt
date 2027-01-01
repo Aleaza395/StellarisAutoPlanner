@@ -11,7 +11,7 @@ validate_mod.py
 script files: 9
 scripted effects: 248, scripted triggers: 195, decisions: 15, events: 15
 ship designs: 26
-loc keys: zh=387 en=387
+loc keys: zh=384 en=384
 
 VALIDATION PASSED - 0 errors
 
@@ -19,7 +19,7 @@ check_script_docs.py
 FACT: add_building auto-creates a zone/district if no zone has a free slot; the mod therefore gates every add with has_free_slot_for_building.
 FACT: add_zone accepts district + zone (+ optional zone_slot/replace); the mod validates the result with num_zones before charging.
 FACT: remove_ship_design / add_ship_design take a design target (event_target / last_created_design) in country scope.
-checked 92 engine/scripted entries against local script documentation and vanilla definitions
+checked 94 engine/scripted entries against local script documentation and vanilla definitions
 SCRIPT-DOC CROSS CHECK PASSED - 0 errors
 
 test_offline.py
@@ -43,6 +43,6 @@ test_upgrade_failure_and_success (__main__.Regression.test_upgrade_failure_and_s
 test_zone_conflict (__main__.Regression.test_zone_conflict) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.026s
+Ran 18 tests in 0.027s
 
 OK
