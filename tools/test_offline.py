@@ -73,6 +73,7 @@ class Colony:
         if k in ("owner", "AND", "any_owned_colony"): return self.test(v)
         if k.startswith("sap_"): return self.test(SCRIPTS[k])
         if k in ("has_country_flag","has_planet_flag"): return v in self.flags
+        if k == "is_variable_set": return v in self.v
         if k in ("has_district","has_building"): return self.n[v] > 0
         if k == "has_free_slot_for_building": return v not in self.denied
         if k == "has_building_construction": return v in self.queued

@@ -43,6 +43,6 @@ test_upgrade_failure_and_success (__main__.Regression.test_upgrade_failure_and_s
 test_zone_conflict (__main__.Regression.test_zone_conflict) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.023s
+Ran 18 tests in 0.026s
 
 OK

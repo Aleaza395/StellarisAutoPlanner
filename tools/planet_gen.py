@@ -389,10 +389,17 @@ def block_reason(code, reason):
     parts = [var("reason", code)]
     if reason.startswith("stock_"):
         resource, amount = reason[6:].rsplit("_", 1)
-        parts += [block("owner", block("export_resource_stockpile_to_variable",
-                                     f"resource = {resource} variable = sap_stock")),
-                  var("short", amount), block("subtract_variable", "which = sap_short value = owner.sap_stock"),
-                  "ceiling_variable = sap_short"]
+        parts.append(block("owner", block("export_resource_stockpile_to_variable",
+                                          f"resource = {resource} variable = sap_stock")))
+        # Effect description/prediction passes run the whole tree against the
+        # state from before the effect executed, so the export above has not
+        # happened yet in that pass and reading owner.sap_stock logs
+        # "Variable sap_stock is not set" for every stock check.  Guard the
+        # read with is_variable_set: false during prediction (skip), true
+        # right after the export in real execution.
+        body = [var("short", amount), block("subtract_variable", "which = sap_short value = owner.sap_stock"),
+                "ceiling_variable = sap_short"]
+        parts.append(guard(block("owner", "is_variable_set = sap_stock"), *body))
     return guard(check("reason", "= 0"), *parts)
 
 
